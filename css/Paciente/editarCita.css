@@ -1,0 +1,12 @@
+:root {
+--primary-color: #4a6fa5;
+--secondary-color: #6b8cae;
+--accent-color: #4a6fa5;
+--light-color: #f8f9fa;
+--dark-color: #343a40;
+--success-color: #28a745;
+--warning-color: #ffc107;
+--danger-color: #dc3545;
+--border-radius: 8px;
+--box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}

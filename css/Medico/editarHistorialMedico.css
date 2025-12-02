@@ -1,0 +1,30 @@
+/* ========================================================= */
+/* --- Archivo: medico.css --- */
+/* ========================================================= */
+
+:root {
+    --color-primario: #1a37b5; 
+}
+
+.header-edicion {
+    background-color: var(--color-primario);
+}
+
+.form-control:focus {
+    border-color: var(--color-primario);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(26, 55, 181, 0.1);
+}
+
+.btn-primary {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #142a8a;
+}
+
+.btn-link {
+    color: var(--color-primario);
+}

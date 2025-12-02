@@ -1,0 +1,92 @@
+/* Reseteo básico de márgenes */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h1 {
+    color: #007BFF;
+    margin-bottom: 20px;
+}
+
+.options {
+    margin-bottom: 20px;
+}
+
+.btn {
+    margin: 10px;
+    padding: 10px 20px;
+    background-color: rgb(45, 153, 165);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background-color: rgb(45, 153, 165);
+}
+
+.calendar-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.calendar-icon {
+    margin-right: 10px;
+    width: 30px;
+    height: 30px;
+}
+
+.treatments {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.treatment {
+    text-align: center;
+    width: 250px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.treatment img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.treatment h3 {
+    color: rgb(45, 153, 165);
+    margin-bottom: 10px;
+}
+
+.treatment .btn {
+    background-color: #007BFF;
+}
+
+.treatment .btn:hover {
+    background-color: #0056b3;
+}

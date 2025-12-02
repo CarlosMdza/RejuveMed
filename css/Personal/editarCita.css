@@ -1,0 +1,59 @@
+/* ========================================================= */
+/* --- Archivo: citas_funcional.css (Estilos Únicos para Citas) --- */
+/* ========================================================= */
+
+:root {
+--primary-color: #1a37b5;
+--secondary-color: #314ccf;
+--accent-color: #1a37b5;
+--light-color: #f8f9fa;
+--dark-color: #343a40;
+--success-color: #28a745;
+--warning-color: #ffc107;
+--danger-color: #dc3545;
+--border-radius: 8px;
+--box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 🚫 ESTILOS DE OPCIONES DESHABILITADAS (Select/Option) */
+option:disabled, option.disabled-option {
+    color: #999 !important;
+    background-color: #f5f5f5 !important;
+    cursor: not-allowed;
+}
+
+/* ⏳ VISUALIZACIÓN DE DURACIÓN */
+.duration-display {
+    background-color: #f5f5f5;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+}
+
+/* 🔍 AUTOCOMPLETADO (Generalmente jQuery UI) */
+.ui-autocomplete {
+    max-height: 200px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius); /* Asume que global.css ya cargó :root */
+    box-shadow: var(--box-shadow);       /* Asume que global.css ya cargó :root */
+    z-index: 1000 !important;
+}
+
+.ui-menu-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.ui-menu-item:hover {
+    background-color: var(--primary-color); /* Asume que global.css ya cargó :root */
+    color: white;
+}
+
+.ui-helper-hidden-accessible {
+    display: none;
+}

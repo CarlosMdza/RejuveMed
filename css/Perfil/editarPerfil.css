@@ -1,0 +1,25 @@
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .right-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-value {
+            width: 100%;
+            padding: 10px;
+            font-size: 15px;
+            border: 1px solid var(--color-borde);
+            border-radius: var(--border-radius);
+            background-color: var(--light-color);
+        }
+
+
+
+
+
+        

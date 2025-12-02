@@ -1,0 +1,65 @@
+/* ---------------------------------
+   LOGIN ANIMADO (signup + login)
+----------------------------------*/
+
+body {
+    background: linear-gradient(to bottom right, #b4b4b4,#5a5a63,#34343b,#181824);
+}
+
+.main {
+    width: 400px;
+    height: 550px;
+    background: url("IMG/fondo2.webp") no-repeat center/cover;
+    border-radius: 10px;
+    box-shadow: 8px 10px 50px #000;
+    overflow: hidden;
+}
+
+/* Títulos */
+.sign, label {
+    font-size: 2.5em;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    color: var(--color-primario);
+    margin: 20px 0;
+}
+
+/* Inputs del login animado */
+input, textarea {
+    width: 60%;
+    margin: 10px auto;
+    border: 1px solid var(--color-terciario);
+    border-radius: 5px;
+}
+
+/* Botones */
+button {
+    background: var(--color-primario);
+    color: white;
+    width: 60%;
+    margin: 10px auto;
+    border-radius: 10px;
+}
+
+button:hover {
+    background: #3a5a8a;
+}
+
+/* Animaciones */
+.login {
+    height: 460px;
+    background: #eee;
+    border-radius: 70% / 10%;
+    transform: translateY(80px);
+    transition: .8s;
+}
+
+.signup {
+    background: white;
+    width: 400px;
+    height: 550px;
+    padding: 20px 0;
+    box-shadow: 8px 10px 50px #000;
+    border-radius: 10px;
+}

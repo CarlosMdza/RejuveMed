@@ -1,0 +1,153 @@
+/* =========================
+   🌍 GLOBAL.CSS
+========================= */
+
+:root {
+    --color-primario: #1a6fb5;
+    --color-secundario: #f8f9fa;
+    --color-terciario: #e9ecef;
+    --color-exito: #28a745;
+    --color-error: #dc3545;
+    --color-texto: #212529;
+    --color-borde: #ced4da;
+    --color-fondo: #ffffff;
+    --sombra: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--color-terciario);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ====== Containers ====== */
+.contenedor-registro {
+    background-color: var(--color-fondo);
+    border-radius: 10px;
+    box-shadow: var(--sombra);
+    width: 100%;
+    max-width: 500px;
+    overflow: hidden;
+}
+
+.header-registro {
+    background-color: var(--color-primario);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.titulo-registro {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* ====== Form ====== */
+.form-content {
+    padding: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-texto);
+    font-weight: 500;
+}
+
+/* Inputs */
+.form-control,
+.textarea-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.form-control:focus,
+.textarea-control:focus {
+    border-color: var(--color-primario);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(26, 55, 181, 0.1);
+}
+
+/* Textarea */
+.textarea-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--color-primario);
+    color: white;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    filter: brightness(0.85);
+}
+
+.btn-link {
+    color: var(--color-primario);
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+.btn-link:hover {
+    text-decoration: underline;
+}
+
+/* Icon Inputs */
+.input-icon {
+    position: relative;
+}
+
+.input-icon i {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    color: var(--color-borde);
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .form-content {
+        padding: 20px;
+    }
+
+    .header-registro {
+        padding: 15px;
+    }
+}

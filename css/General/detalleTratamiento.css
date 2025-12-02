@@ -1,0 +1,39 @@
+.container {
+            max-width: 600px;
+            margin: 50px auto;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .container img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .container h1 {
+            font-size: 24px;
+            margin: 20px 0;
+        }
+
+        .container p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .container .btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .container .btn:hover {
+            background-color: #0056b3;
+        }

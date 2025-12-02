@@ -1,0 +1,19 @@
+
+        .profile-details {
+            margin-bottom: 30px;
+        }
+        
+    
+        .detail-value {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            min-height: 40px;
+            font-size: 15px;
+            color: var(--dark-color);
+        }
+        
+
+    

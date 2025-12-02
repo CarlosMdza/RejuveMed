@@ -1,0 +1,239 @@
+/* ================================================
+CATALOGOS – CSS GLOBAL (COMPARTIDO)
+Este archivo NO usa colores directos,
+todo viene de variables del :root
+================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+body {
+background-color: var(--color-secundario);
+padding-bottom: 20px;
+}
+
+/* ========================== */
+/* HEADER                     */
+/* ========================== */
+.header-container {
+background-color: var(--color-primario);
+color: white;
+padding: 20px 0;
+margin-bottom: 20px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+position: relative;
+}
+
+.profile-button {
+background-color: white;
+color: var(--color-primario);
+border: none;
+border-radius: 50px;
+padding: 8px 20px;
+font-weight: 500;
+font-size: 1rem;
+transition: all 0.3s;
+position: absolute;
+top: 20px;
+right: 20px;
+}
+
+.profile-button:hover {
+background-color: var(--color-terciario);
+transform: translateY(-2px);
+}
+
+/* ========================== */
+/* BOTONES PRINCIPALES        */
+/* ========================== */
+.buttons-container {
+display: flex;
+justify-content: center;
+gap: 15px;
+margin-top: 30px;
+}
+
+.main-button {
+background-color: var(--color-primario);
+color: white;
+border: none;
+padding: 12px 25px;
+border-radius: 50px;
+cursor: pointer;
+font-size: 16px;
+transition: 0.3s ease;
+box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.main-button:hover {
+background-color: var(--color-hover);
+transform: translateY(-2px);
+}
+
+/* ========================== */
+/* TARJETAS DE TRATAMIENTO    */
+/* ========================== */
+.treatments {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 20px;
+margin-top: 30px;
+padding: 0 15px;
+}
+
+.treatment {
+text-align: center;
+border: 1px solid var(--color-borde);
+border-radius: 12px;
+padding: 20px;
+width: 250px;
+background-color: white;
+transition: 0.3s ease;
+overflow: hidden;
+box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.treatment:hover {
+transform: translateY(-10px);
+box-shadow: 0 10px 15px rgba(0,0,0,0.15);
+}
+
+.treatment img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+border-radius: 12px;
+margin-bottom: 15px;
+}
+
+.treatment h3 {
+font-size: 20px;
+color: var(--color-texto);
+font-weight: bold;
+margin-bottom: 15px;
+}
+
+.treatment button {
+background-color: var(--color-primario);
+color: white;
+border: none;
+padding: 10px 20px;
+border-radius: 30px;
+width: 100%;
+transition: 0.3s ease;
+cursor: pointer;
+box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.treatment button:hover {
+background-color: var(--color-hover);
+transform: translateY(-2px);
+}
+
+/* ========================== */
+/* OVERLAY DE CITAS           */
+/* ========================== */
+.citas-overlay {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.7);
+z-index: 1000;
+justify-content: center;
+align-items: center;
+}
+
+.citas-container {
+background-color: white;
+border-radius: 12px;
+padding: 25px;
+width: 90%;
+max-width: 800px;
+max-height: 80vh;
+overflow-y: auto;
+box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+.citas-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+}
+
+.citas-header h2 {
+color: var(--color-primario);
+}
+
+.close-btn {
+background: none;
+border: none;
+font-size: 26px;
+cursor: pointer;
+color: var(--color-error);
+}
+
+.cita-item {
+border-bottom: 1px solid var(--color-borde);
+padding: 15px 0;
+}
+
+.cita-item:last-child {
+border-bottom: none;
+}
+
+.cita-hora {
+font-weight: bold;
+color: var(--color-primario);
+}
+
+.cita-paciente {
+font-weight: 500;
+}
+
+.cita-tratamiento {
+color: #666;
+font-size: 0.9em;
+}
+
+.no-citas {
+text-align: center;
+padding: 20px;
+color: #777;
+}
+
+/* ========================== */
+/* RESPONSIVE                 */
+/* ========================== */
+@media (max-width: 768px) {
+.treatment {
+width: 200px;
+}
+}
+
+@media (max-width: 576px) {
+.treatment {
+width: 100%;
+max-width: 300px;
+}
+
+
+.profile-button {
+    position: relative;
+    right: auto;
+    top: auto;
+    margin: 10px auto;
+    display: block;
+    width: fit-content;
+}
+
+
+}

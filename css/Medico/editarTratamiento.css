@@ -1,0 +1,42 @@
+/* ========================================================= */
+/* --- Archivo: tratamiento.css --- */
+/* ========================================================= */
+
+:root {
+    --color-primario: #4a8cff; /* Azul para tratamiento */
+}
+
+.header-edicion {
+    background-color: var(--color-primario);
+}
+
+.form-control:focus {
+    border-color: var(--color-primario);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 140, 255, 0.1);
+}
+
+/* 📝 ESTILO ÚNICO: TEXTAREA (No estaba en el base) */
+.textarea-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    font-size: 16px;
+    min-height: 100px;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #3a7ae8;
+}
+
+.btn-link {
+    color: var(--color-primario);
+}

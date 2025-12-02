@@ -1,0 +1,209 @@
+body {
+    --color-primario: #4a6fa5;
+    --color-secundario: #FFF9EB;
+    --color-terciario: #C4C4C4;
+    --color-button: #fe652b;
+    --color-button-hover: #501801;
+    --color-text: #444444;
+    --color-fondo: #e2dfdf;
+    --color-white: #FFFFFF;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Jost', sans-serif;
+    background: linear-gradient(to bottom right, #b4b4b4,#5a5a63,#34343b, #181824);
+}
+
+.main{
+    width: 400px;
+    height: 550px;
+    background: red;
+    overflow: hidden;
+    background: url("IMG/fondo2.webp") no-repeat center / cover;
+    border-radius: 10px;
+    box-shadow: 8px 10px 50px #000;
+}
+
+#ckk{
+    display: none;
+}
+
+.signun{
+    position: relative;
+    width: 100px;
+    height: 100px;  
+}
+
+label{
+    color: #FFFFFF;
+    font-size: 3em;
+    justify-content: center;
+    display: flex;
+    margin: 60px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .5s ease-in-out;
+    margin: 30px 0 20px 0; /* Ajustar márgenes */
+}
+
+.sign{
+    color: #3b5b8b;
+    font-size: 3em;
+    justify-content: center;
+    display: flex;
+    margin: 60px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .5s ease-in-out;
+}
+
+input{
+    width: 60%;
+    height: 20px;
+    background: #FFFFFF;
+    justify-content: center;
+    display: flex;
+    margin: 20px auto;
+    padding:10px;
+    border:none;
+    outline: none;
+    border-radius: 5px;
+}
+
+button{
+    width: 60%;
+    height: 40px;
+    margin: 10px auto;
+    justify-content: center;
+    display: block ;
+    color: #FFFFFF;
+    background: #4a6fa5;
+    font-size: 1em;
+    font-weight: bold;
+    margin-top: 20px;
+    border:none;
+    outline: none;
+    border-radius: 10px;
+    transition: 2s ease-in;
+    cursor: pointer;
+}
+
+button:hover{
+    background:#4a6fa5;
+}
+
+.login{
+    height: 460px;
+    background:#eee;
+    border-radius: 70% / 10%;
+    transform: translateY(80px);
+    transition: .8s ease-in-out;
+}
+.signup {
+    width: 400px;
+    height: 550px;
+    background: var(--color-white); /* Fondo blanco */
+    border-radius: 10px;
+    padding: 20px 0; /* Espacio interno */
+    box-shadow: 8px 10px 50px #000; /* Sombra igual que .main */
+}
+
+.sign {
+    color: var(--color-primario);
+    font-size: 2em; /* Reducir tamaño */
+    margin: 30px 0 20px 0; /* Ajustar márgenes */
+}
+
+input, textarea {
+    width: 60%;
+    height: 20px;
+    background: #FFFFFF;
+    margin: 10px auto; /* Reducir margen superior */
+    padding: 10px;
+    border: 1px solid var(--color-terciario);
+    border-radius: 5px;
+    font-family: 'Jost', sans-serif;
+}
+
+textarea {
+    height: 60px !important; /* Altura específica para el textarea */
+    resize: vertical; /* Permite ajuste vertical */
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Espacio entre botones */
+    width: 60%;
+    margin: 10px auto;
+}
+
+.buton {
+    width: 100%; /* Ocupar todo el ancho del contenedor */
+    margin: 0 !important; /* Eliminar márgenes conflictivos */
+}
+
+.login label{
+    color:#41668a;
+    transform: scale(.6);   
+}
+
+/* Espaciado entre elementos */
+.input-group {
+    margin-bottom: 1.2rem;
+}
+
+.login-title {
+    color: #ffffff;
+    font-size: 2.7em;
+    justify-content: center;
+    display: flex;
+    margin: 30px;
+    font-weight: bold;
+}
+
+.button-container {
+    margin-top: 1.5rem;
+}
+    
+.justified {
+    display: flex;
+    justify-content: center;
+}
+
+.secondary-actions {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+}
+
+.primary-btn {
+    background: #6c5ce7;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.secondary-btn {
+    width: 60%;
+    height: 40px;
+    margin: 10px auto;
+    justify-content: center;
+    display: block ;
+    color: #FFFFFF;
+    background: #4a6fa5;
+    font-size: 1em;
+    font-weight: bold;
+    margin-top: 20px;
+    border:none;
+    outline: none;
+    border-radius: 10px;
+    transition: 2s ease-in;
+    cursor: pointer;
+}
