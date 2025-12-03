@@ -4,18 +4,18 @@
     include("../connection.php");
 
     if ($_SERVER['REQUEST_METHOD'] == "POST") {
-        // Get form data
+        //obtener datos del formulario
         $nombre = $_POST['nombre'];
         $detalles = $_POST['detalles'];
         $precio = $_POST['precio'];
         $imagenURL = $_POST['imagenURL'];
-        $duracion = $_POST['duracion']; // New field
+        $duracion = $_POST['duracion']; //campo nuevo
 
-        // Validate form data
+        //validar información
         if (!empty($nombre) && !empty($detalles) && !empty($precio) && !empty($imagenURL) && !empty($duracion)) {
-            // Validate that imagenURL is a valid image URL
+            //validar que imagenURL sea una URL válida de imagen
             if (filter_var($imagenURL, FILTER_VALIDATE_URL) && preg_match('/\.(jpeg|jpg|png|gif)$/i', $imagenURL)) {
-                // Insert into the Tratamientos table
+                //insertar en tabla Tratamientos
                 $query = "INSERT INTO Tratamientos (nombre, detalles, precio, imagenURL, duracion) VALUES (?, ?, ?, ?, ?)";
                 $stmt = $con->prepare($query);
                 $stmt->bind_param("ssdsi", $nombre, $detalles, $precio, $imagenURL, $duracion);
@@ -48,50 +48,50 @@
 </head>
 <body>
     <div class="contenedor-registro">
-        <div class="header-registro">
+        <div class="encabezado-registro">
             <h1 class="titulo-registro">
                 <i class="fas fa-prescription-bottle-alt"></i> Registrar Tratamiento
             </h1>
         </div>
         
-        <div class="form-content">
+        <div class="contenido-formulario">
             <form method="POST">
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="nombre">Nombre del Tratamiento</label>
-                    <input type="text" class="form-control" id="nombre" name="nombre" required>
+                    <input type="text" class="control-formulario" id="nombre" name="nombre" required>
                 </div>
                 
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="detalles">Detalles</label>
                     <textarea class="textarea-control" id="detalles" name="detalles" rows="3" required></textarea>
                 </div>
                 
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="precio">Precio ($)</label>
-                    <div class="input-icon">
-                        <input type="number" class="form-control" id="precio" name="precio" step="0.01" required>
+                    <div class="icono-entrada">
+                        <input type="number" class="control-formulario" id="precio" name="precio" step="0.01" required>
                         <i class="fas fa-dollar-sign"></i>
                     </div>
                 </div>
                 
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="imagenURL">URL de la Imagen</label>
-                    <div class="input-icon">
-                        <input type="url" class="form-control" id="imagenURL" name="imagenURL" required>
+                    <div class="icono-entrada">
+                        <input type="url" class="control-formulario" id="imagenURL" name="imagenURL" required>
                         <i class="fas fa-image"></i>
                     </div>
                 </div>
 
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="duracion">Duración (horas)</label>
-                    <input type="number" class="form-control" id="duracion" name="duracion" required>
+                    <input type="number" class="control-formulario" id="duracion" name="duracion" required>
                 </div>
                 
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="boton boton-primario">
                     <i class="fas fa-save"></i> Registrar Tratamiento
                 </button>
 
-                <a href="tablaTratamientos.php" class="btn-link">
+                <a href="tablaTratamientos.php" class="boton-enlace">
                     <i class="fas fa-arrow-left"></i> Volver a la lista de tratamientos
                 </a>
             </form>

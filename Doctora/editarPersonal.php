@@ -3,11 +3,11 @@
 
     include("../connection.php");
 
-    // Check if the ID is provided in the URL
+    //revisar si el id viene en el url
     if (isset($_GET['id']) && is_numeric($_GET['id'])) {
         $id = $_GET['id'];
 
-        // Fetch the personal's current data
+        //obtener los datos actuales del personal
         $query = "SELECT * FROM Personal WHERE IDpersonal = $id LIMIT 1";
         $result = mysqli_query($con, $query);
 
@@ -20,7 +20,7 @@
         die("ID de personal no válido.");
     }
 
-    // Handle form submission to update the personal's data
+    //manejar la información del formulario para actualizar los datos del personal
     if ($_SERVER['REQUEST_METHOD'] == "POST") {
         $nombre = $_POST['nombre'];
         $edad = $_POST['edad'];
@@ -29,12 +29,12 @@
         $confirm_password = $_POST['confirm_password'];
 
         if (!empty($nombre) && is_numeric($edad) && is_numeric($telefono) && $edad > 0 && $telefono > 0) {
-            // Check if the password fields are filled and match
+            // revisar si los campos de contraseña están llenos y coinciden
             if (!empty($new_password) && $new_password === $confirm_password) {
-                // Update the personal's data including the password
+                // actualizar los datos del personal incluyendo la contraseña
                 $query = "UPDATE Personal SET nombre = '$nombre', edad = $edad, telefono = '$telefono', password = '$new_password' WHERE IDpersonal = $id";
             } else if (empty($new_password)) {
-                // Update the personal's data without changing the password
+                // actualizar los datos del personal sin cambiar la contraseña
                 $query = "UPDATE Personal SET nombre = '$nombre', edad = $edad, telefono = '$telefono' WHERE IDpersonal = $id";
             } else {
                 echo "Las contraseñas no coinciden.";
@@ -64,23 +64,23 @@
 </head>
 <body>
     <div class="contenedor-edicion">
-        <div class="header-edicion">
+        <div class="encabezado-edicion">
             <h1 class="titulo-edicion">
                 <i class="fas fa-user-shield"></i> Editar Personal
             </h1>
         </div>
         
-        <div class="form-content">
+        <div class="contenido-formulario">
             <form method="post">
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="nombre">Nombre completo</label>
-                    <input type="text" class="form-control" id="nombre" name="nombre" 
+                    <input type="text" class="control-formulario" id="nombre" name="nombre" 
                            value="<?php echo htmlspecialchars($personal['nombre']); ?>" required>
                 </div>
                 
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="edad">Edad</label>
-                    <input type="number" class="form-control" id="edad" name="edad" 
+                    <input type="number" class="control-formulario" id="edad" name="edad" 
                            value="<?php echo htmlspecialchars($personal['edad']); ?>" 
                            min="18" 
                            oninvalid="this.setCustomValidity('Edad mínima 18 años')" 
@@ -88,10 +88,10 @@
                            required>
                 </div>
                 
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="telefono">Teléfono</label>
-                    <div class="input-icon">
-                        <input type="text" class="form-control" id="telefono" name="telefono" 
+                    <div class="icono-entrada">
+                        <input type="text" class="control-formulario" id="telefono" name="telefono" 
                                value="<?php echo htmlspecialchars($personal['telefono']); ?>" 
                                pattern="^\d{10}$" 
                                title="El teléfono debe contener exactamente 10 dígitos" 
@@ -100,32 +100,32 @@
                     </div>
                 </div>
                 
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="new_password">Nueva contraseña (opcional)</label>
-                    <div class="input-icon">
-                        <input type="password" class="form-control" id="new_password" name="new_password" 
+                    <div class="icono-entrada">
+                        <input type="password" class="control-formulario" id="new_password" name="new_password" 
                                pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$" 
                                title="La contraseña debe de contener por lo menos 8 caracteres, 1 número y 1 letra" 
                                placeholder="Actualizar Contraseña">
                         <i class="fas fa-lock"></i>
                     </div>
-                    <p class="password-note">Mínimo 8 caracteres, incluir números y letras</p>
+                    <p class="nota-contrasena">Mínimo 8 caracteres, incluir números y letras</p>
                 </div>
                 
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="confirm_password">Confirmar nueva contraseña</label>
-                    <div class="input-icon">
-                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" 
+                    <div class="icono-entrada">
+                        <input type="password" class="control-formulario" id="confirm_password" name="confirm_password" 
                                placeholder="Repite la nueva contraseña">
                         <i class="fas fa-lock"></i>
                     </div>
                 </div>
                 
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="boton boton-primario">
                     <i class="fas fa-save"></i> Actualizar Personal
                 </button>
                 
-                <a href="tablaPersonal.php" class="btn-link">
+                <a href="tablaPersonal.php" class="boton-enlace">
                     <i class="fas fa-arrow-left"></i> Volver a la lista de personal
                 </a>
             </form>
@@ -138,7 +138,7 @@
         const newPasswordInput = document.getElementById('new_password');
         const confirmPasswordInput = document.getElementById('confirm_password');
 
-        // Edad validation
+        //validación de edad
         edadInput.addEventListener('input', function () {
             if (edadInput.value < 18) {
                 edadInput.setCustomValidity('Edad mínima 18 años');
@@ -147,7 +147,7 @@
             }
         });
 
-        // Teléfono validation
+        //validación de teléfono
         telefonoInput.addEventListener('input', function () {
             const pattern = /^\d{10}$/;
             if (!pattern.test(telefonoInput.value)) {
@@ -157,7 +157,7 @@
             }
         });
 
-        // Password validation
+        //validación de contraseña
         newPasswordInput.addEventListener('input', function () {
             const pattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
             if (!pattern.test(newPasswordInput.value)) {
@@ -167,7 +167,7 @@
             }
         });
 
-        // Confirm password validation
+        //validación de confirmación de contraseña
         confirmPasswordInput.addEventListener('input', function () {
             if (confirmPasswordInput.value !== newPasswordInput.value) {
                 confirmPasswordInput.setCustomValidity('Las contraseñas no coinciden');

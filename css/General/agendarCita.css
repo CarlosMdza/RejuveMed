@@ -1,34 +1,32 @@
-/* =====================================================
+/* 
    VARIABLES Y TEMAS
-===================================================== */
+*/
 
 /* Valores base (si no se aplica ningún tema) */
 :root {
-    --primary-color: #4a6fa5;
-    --secondary-color: #6b8cae;
-    --accent-color: var(--primary-color);
-    --light-color: #f8f9fa;
-    --dark-color: #343a40;
-    --success-color: #28a745;
-    --border-radius: 8px;
-    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --color-primario: #4a6fa5;
+    --color-secundario: #6b8cae;
+    --color-acento: var(--color-primario);
+    --color-claro: #f8f9fa;
+    --color-oscuro: #343a40;
+    --color-exito: #28a745;
+    --radio-borde: 8px;
+    --sombra-caja: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 /* ------- TEMA PARA PACIENTES ------- */
-body.theme-paciente {
-    --primary-color: #1a37b5;
-    --secondary-color: #314ccf;
+body.tema-paciente {
+    --color-primario: #1a37b5;
+    --color-secundario: #314ccf;
 }
 
 /* ------- TEMA PARA PERSONAL ------- */
-body.theme-personal {
-    --primary-color: #1a6fb5;
-    --secondary-color: #3a83cc;
+body.tema-personal {
+    --color-primario: #1a6fb5;
+    --color-secundario: #3a83cc;
 }
 
-/* =====================================================
-   ESTILOS GLOBALES
-===================================================== */
+/*ESTILOS GLOBALES */
 
 * {
     margin: 0;
@@ -46,30 +44,26 @@ body {
     padding: 20px;
 }
 
-/* =====================================================
-   CONTENEDOR PRINCIPAL
-===================================================== */
+/* CONTENEDOR PRINCIPAL*/
 
-.appointment-container {
+.contenedor-cita {
     background-color: white;
-    border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow);
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra-caja);
     width: 100%;
     max-width: 600px;
     padding: 30px;
 }
 
-/* =====================================================
-   HEADER
-===================================================== */
+/* HEADER*/
 
-.appointment-header {
+.encabezado-cita {
     text-align: center;
     margin-bottom: 30px;
 }
 
-.appointment-header h2 {
-    color: var(--primary-color);
+.encabezado-cita h2 {
+    color: var(--color-primario);
     font-size: 24px;
     font-weight: 600;
     display: flex;
@@ -78,71 +72,67 @@ body {
     gap: 10px;
 }
 
-/* =====================================================
-   FORMULARIO
-===================================================== */
+/* FORMULARIO */
 
-.appointment-form {
+.formulario-cita {
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
 }
 
-.form-group {
+.grupo-formulario {
     margin-bottom: 15px;
 }
 
-.form-group label {
+.grupo-formulario label {
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
-    color: var(--secondary-color);
+    color: var(--color-secundario);;
     font-size: 14px;
 }
 
-.form-group input,
-.form-group select {
+.grupo-formulario input,
+.grupo-formulario select {
     width: 100%;
     padding: 12px 15px;
     border: 1px solid #ddd;
-    border-radius: var(--border-radius);
+    border-radius: var(--radio-borde);
     font-size: 15px;
     transition: all 0.3s;
 }
 
-.form-group input:focus,
-.form-group select:focus {
-    border-color: var(--primary-color);
+.grupo-formulario input:focus,
+.grupo-formulario select:focus {
+    border-color: var(--color-primario);
     outline: none;
     box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
 }
 
-.form-group input[readonly] {
+.grupo-formulario input[readonly] {
     background-color: #f5f5f5;
     color: #777;
 }
 
-.form-row {
+.fila-formulario {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
 }
 
-/* =====================================================
-   BOTONES
-===================================================== */
+/* BOTONES */
 
-.button-group {
+.grupo-botones {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-top: 20px;
 }
 
-.btn {
+.boton {
     padding: 12px 25px;
     border: none;
-    border-radius: var(--border-radius);
+    border-radius: var(--radio-borde);
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
@@ -154,30 +144,28 @@ body {
 }
 
 /* Botón principal */
-.btn-primary {
-    background-color: var(--primary-color);
+.boton-primario {
+    background-color: var(--color-primario);
     color: white;
 }
 
-.btn-primary:hover {
+.boton-primario:hover {
     background-color: #3a5a8a;
     transform: translateY(-2px);
 }
 
 /* Botón secundario */
-.btn-secondary {
+.boton-secundario {
     background-color: transparent;
-    color: var(--primary-color);
-    border: 1px solid var(--primary-color);
+    color: var(--color-primario);
+    border: 1px solid var(--color-primario);
 }
 
-.btn-secondary:hover {
+.boton-secundario:hover {
     background-color: rgba(74, 111, 165, 0.1);
 }
 
-/* =====================================================
-   HORAS DESHABILITADAS
-===================================================== */
+/* HORAS DESHABILITADAS*/
 
 option:disabled,
 option.disabled-option {
@@ -186,11 +174,9 @@ option.disabled-option {
     cursor: not-allowed;
 }
 
-/* =====================================================
-   DISPLAY DE DURACIÓN
-===================================================== */
+/* DISPLAY DE DURACIÓN */
 
-.duration-display {
+.mostrar-duracion {
     background-color: #f5f5f5;
     padding: 12px 15px;
     border-radius: 8px;
@@ -198,26 +184,24 @@ option.disabled-option {
     font-size: 15px;
 }
 
-/* =====================================================
-   RESPONSIVO
-===================================================== */
+/* RESPONSIVO */
 
 @media (max-width: 768px) {
-    .form-row {
+    .fila-formulario {
         grid-template-columns: 1fr;
         gap: 0;
     }
     
-    .appointment-container {
+    .contenedor-cita {
         padding: 20px;
     }
     
-    .button-group {
+    .grupo-botones {
         flex-direction: column-reverse;
         gap: 10px;
     }
     
-    .btn {
+    .boton {
         width: 100%;
     }
 }

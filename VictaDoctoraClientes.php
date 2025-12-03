@@ -91,19 +91,19 @@ if (isset($_GET['paciente_id'])) {
         
         <form>
           <!-- Datos personales -->
-          <div class="form-group">
+          <div class="grupo-formulario">
             <label for="nombre">Nombre:</label>
             <input type="text" id="nombre" name="nombre" readonly
                    value="<?= htmlspecialchars($paciente_actual['nombre'] ?? '') ?>">
           </div>
 
-          <div class="form-group">
+          <div class="grupo-formulario">
             <label for="edad">Edad:</label>
             <input type="text" id="edad" name="edad" readonly
                    value="<?= htmlspecialchars($paciente_actual['edad'] ?? '') ?>">
           </div>
 
-          <div class="form-group">
+          <div class="grupo-formulario">
             <label for="telefono">Teléfono:</label>
             <input type="text" id="telefono" name="telefono" readonly
                    value="<?= htmlspecialchars($paciente_actual['telefono'] ?? '') ?>">
@@ -111,7 +111,7 @@ if (isset($_GET['paciente_id'])) {
 
           <!-- Detalles médicos -->
           <h3>Detalles Médicos</h3>
-          <div class="form-group">
+          <div class="grupo-formulario">
             <textarea id="detalles" name="detalles" readonly rows="4"><?= 
               htmlspecialchars($paciente_actual['detalles'] ?? '') 
             ?></textarea>
@@ -136,17 +136,17 @@ if (isset($_GET['paciente_id'])) {
           <!-- Detalles de nueva cita -->
           <h3>Nueva Cita</h3>
           <div class="form-container">
-            <div class="form-group">
+            <div class="grupo-formulario">
               <label for="fecha">Fecha:</label>
               <input type="date" id="fecha" name="fecha">
             </div>
-            <div class="form-group">
+            <div class="grupo-formulario">
               <label for="hora">Hora:</label>
               <input type="time" id="hora" name="hora">
             </div>
           </div>
 
-          <div class="form-group">
+          <div class="grupo-formulario">
             <label for="tratamiento">Tratamiento:</label>
             <select id="tratamiento" name="tratamiento">
               <?php

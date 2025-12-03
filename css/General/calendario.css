@@ -1,12 +1,12 @@
 :root {
-            --primary-color: #4a6fa5;
-            --secondary-color: #6b8cae;
-            --accent-color: #4a6fa5;
-            --light-color: #f8f9fa;
-            --dark-color: #343a40;
-            --success-color: #28a745;
-            --border-radius: 8px;
-            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --color-primario: #4a6fa5;
+            --color-secundario: #6b8cae;
+            --color-acento: #4a6fa5;
+            --color-claro: #f8f9fa;
+            --color-oscuro: #343a40;
+            --color-exito: #28a745;
+            --radio-borde: 8px;
+            --sombra-caja: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
         
         body {
@@ -16,31 +16,31 @@
             background-color: #f0f2f5;
         }
 
-        .container {
+        .contenedor {
             max-width: 1200px;
             margin: 0 auto;
             padding: 20px;
         }
 
-        .nav-buttons {
+        .botones-navegacion {
             display: flex;
             justify-content: center;
             gap: 15px;
             padding: 20px;
             background-color: white;
-            border-radius: var(--border-radius);
-            box-shadow: var(--box-shadow);
+            border-radius: var(--radio-borde);
+            box-shadow: var(--sombra-caja);
             margin-bottom: 20px;
             flex-wrap: wrap;
         }
 
-        .nav-button {
+        .boton-navegacion {
             padding: 12px 24px;
             font-size: 16px;
             color: white;
-            background-color: var(--primary-color);
+            background-color: var(--color-primario);
             border: none;
-            border-radius: var(--border-radius);
+            border-radius: var(--radio-borde);
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -49,41 +49,41 @@
             font-weight: 500;
         }
 
-        .nav-button i {
+        .boton-navegacion i {
             font-size: 18px;
         }
 
-        .nav-button:hover {
+        .boton-navegacion:hover {
             background-color: #3a5a8a;
             transform: translateY(-2px);
         }
 
-        .page-title {
-            color: var(--primary-color);
+        .titulo-pagina {
+            color: var(--color-primario);
             text-align: center;
             margin: 20px 0;
             font-size: 28px;
             font-weight: 600;
         }
 
-        #calendar {
+        #calendario {
             background-color: white;
-            border-radius: var(--border-radius);
-            box-shadow: var(--box-shadow);
+            border-radius: var(--radio-borde);
+            box-shadow: var(--sombra-caja);
             padding: 20px;
             height: calc(100vh - 200px);
         }
 
         /* FullCalendar Custom Styles */
         .fc-toolbar-title {
-            color: var(--primary-color);
+            color: var(--color-primario);
             font-weight: 600;
         }
 
         .fc-button {
-            background-color: var(--primary-color) !important;
+            background-color: var(--color-primario) !important;
             border: none !important;
-            border-radius: var(--border-radius) !important;
+            border-radius: var(--radio-borde) !important;
             transition: all 0.3s ease !important;
         }
 
@@ -92,11 +92,11 @@
         }
 
         .fc-button-active {
-            background-color: var(--secondary-color) !important;
+            background-color: var(--color-secundario) !important;
         }
 
         .fc-event {
-            background-color: var(--primary-color) !important;
+            background-color: var(--color-primario) !important;
             border: none !important;
             border-radius: 4px !important;
             padding: 3px 5px !important;
@@ -119,17 +119,17 @@
         }
 
         @media (max-width: 768px) {
-            .nav-buttons {
+            .botones-navegacion {
                 gap: 10px;
                 padding: 15px;
             }
             
-            .nav-button {
+            .boton-navegacion {
                 padding: 10px 15px;
                 font-size: 14px;
             }
             
-            #calendar {
+            #calendario {
                 height: calc(100vh - 180px);
                 padding: 10px;
             }

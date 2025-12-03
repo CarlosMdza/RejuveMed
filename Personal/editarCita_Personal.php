@@ -194,7 +194,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                 Cita no encontrada
             </div>
         <?php else: ?>
-            <div class="patient-card">
+            <div class="tarjeta-paciente">
                 <h2><i class="fas fa-user-injured"></i> Información del Paciente</h2>
                 <div class="patient-info">
                     <div class="info-item">
@@ -224,7 +224,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                 <form method="POST" id="citaForm">
                     <input type="hidden" name="cita_id" value="<?= $cita['IDcita'] ?>">
                     
-                    <div class="form-group">
+                    <div class="grupo-formulario">
                         <label for="paciente"><i class="fas fa-user"></i> Paciente*</label>
                         <input type="text" id="paciente" name="paciente" placeholder="Buscar paciente..." 
                                value="<?= htmlspecialchars($cita['paciente_nombre']) ?>" autocomplete="off">
@@ -232,7 +232,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                     </div>
                     
                     <div class="form-grid">
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="fecha"><i class="far fa-calendar-alt"></i> Fecha*</label>
                             <input type="date" id="fecha" name="fecha" required 
                                    min="<?php 
@@ -243,7 +243,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                                    value="<?= htmlspecialchars(date('Y-m-d', strtotime($cita['fecha']))) ?>">
                         </div>
                         
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="hora"><i class="far fa-clock"></i> Hora*</label>
                             <select id="hora" name="hora" required>
                                 <option value="">Seleccione una hora</option>
@@ -258,7 +258,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                             </select>
                         </div>
                         
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="tratamiento"><i class="fas fa-pills"></i> Tratamiento*</label>
                             <select id="tratamiento" name="tratamiento" required onchange="updateDuration()">
                                 <option value="">Seleccione un tratamiento</option>
@@ -272,7 +272,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                             </select>
                         </div>
                         
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="estado"><i class="fas fa-info-circle"></i> Estado*</label>
                             <select id="estado" name="estado" required>
                                 <option value="Pendiente" <?= $cita['estado'] == 'Pendiente' ? 'selected' : '' ?>>Pendiente</option>
@@ -281,7 +281,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                             </select>
                         </div>
                         
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label><i class="fas fa-hourglass-half"></i> Duración</label>
                             <div class="duration-display" id="duracion-display">
                                 <?php 
@@ -292,7 +292,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                             <input type="hidden" id="duracion" name="duracion" value="<?= $duracionActual ?>">
                         </div>
                         
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="fechaFin"><i class="fas fa-stopwatch"></i> Hora de Fin</label>
                             <input type="text" id="fechaFin" name="fechaFin" readonly
                                    value="<?= date('H:i', strtotime($cita['fechaFin'])) ?>">
@@ -300,10 +300,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                     </div>
                     
                     <div class="button-group">
-                        <a href="verCitasPacientes_Personal.php" class="btn btn-secondary">
+                        <a href="verCitasPacientes_Personal.php" class="boton boton-secundario">
                             <i class="fas fa-arrow-left"></i> Cancelar
                         </a>
-                        <button type="submit" name="actualizar_cita" class="btn btn-primary">
+                        <button type="submit" name="actualizar_cita" class="boton boton-primario">
                             <i class="fas fa-save"></i> Guardar Cambios
                         </button>
                     </div>

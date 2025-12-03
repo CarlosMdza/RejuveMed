@@ -6,17 +6,17 @@
     --color-primario: #4a8cff; /* Azul para tratamiento */
 }
 
-.header-edicion {
+.encabezado-edicion {
     background-color: var(--color-primario);
 }
 
-.form-control:focus {
+.control-formulario:focus {
     border-color: var(--color-primario);
     outline: none;
     box-shadow: 0 0 0 3px rgba(74, 140, 255, 0.1);
 }
 
-/* 📝 ESTILO ÚNICO: TEXTAREA (No estaba en el base) */
+/*ESTILO ÚNICO: TEXTAREA (No estaba en el base) */
 .textarea-control {
     width: 100%;
     padding: 12px 15px;
@@ -28,15 +28,15 @@
     transition: border-color 0.3s;
 }
 
-.btn-primary {
+.boton-primario {
     background-color: var(--color-primario);
     color: white;
 }
 
-.btn-primary:hover {
+.boton-primario:hover {
     background-color: #3a7ae8;
 }
 
-.btn-link {
+.boton-enlace {
     color: var(--color-primario);
 }

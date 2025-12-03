@@ -2,7 +2,7 @@
 /* --- Archivo: global_edicion.css (Estilos Base Compartidos) --- */
 /* ========================================================= */
 
-/* 🎨 VARIABLES DE FALLBACK / COMUNES */
+/*VARIABLES DE FALLBACK / COMUNES */
 :root {
     /* --color-primario se define en el archivo específico */
     --color-secundario: #f8f9fa;
@@ -15,7 +15,7 @@
     --sombra: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-/* 🔄 RESET BÁSICO */
+/*RESET BÁSICO */
 * {
     margin: 0;
     padding: 0;
@@ -23,7 +23,7 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* 💻 CUERPO Y DISEÑO DE CENTRADO */
+/*CUERPO Y DISEÑO DE CENTRADO */
 body {
     background-color: var(--color-terciario);
     display: flex;
@@ -33,7 +33,7 @@ body {
     padding: 20px;
 }
 
-/* 🖼️ ESTRUCTURA DE LA TARJETA/CONTENEDOR DE EDICIÓN */
+/*ESTRUCTURA DE LA TARJETA/CONTENEDOR DE EDICIÓN */
 .contenedor-edicion {
     background-color: var(--color-fondo);
     border-radius: 10px;
@@ -43,7 +43,7 @@ body {
     overflow: hidden;
 }
 
-.header-edicion {
+.encabezado-edicion {
     /* background-color: var(--color-primario); <-- Se mueve al específico */
     color: white;
     padding: 20px;
@@ -56,23 +56,23 @@ body {
     margin: 0;
 }
 
-.form-content {
+.contenido-formulario {
     padding: 30px;
 }
 
-.form-group {
+.grupo-formulario {
     margin-bottom: 20px;
 }
 
-/* 📝 ESTILOS DE FORMULARIO BASE */
-.form-group label {
+/*ESTILOS DE FORMULARIO BASE */
+.grupo-formulario label {
     display: block;
     margin-bottom: 8px;
     color: var(--color-texto);
     font-weight: 500;
 }
 
-.form-control {
+.contenido-formulario {
     width: 100%;
     padding: 12px 15px;
     border: 1px solid var(--color-borde);
@@ -81,8 +81,8 @@ body {
     transition: border-color 0.3s;
 }
 
-/* 🔘 ESTILOS DE BOTÓN BASE */
-.btn {
+/*ESTILOS DE BOTÓN BASE */
+.boton {
     display: inline-block;
     padding: 12px 20px;
     border-radius: 6px;
@@ -95,19 +95,19 @@ body {
     width: 100%;
 }
 
-/* ℹ️ NOTA DE CONTRASEÑA */
-.password-note {
+/* NOTA DE CONTRASEÑA */
+.nota-contraseña {
     font-size: 13px;
     color: #6c757d;
     margin-top: 5px;
 }
 
-/* 👁️ INPUT CON ICONO */
-.input-icon {
+/*INPUT CON ICONO */
+.icono-entrada {
     position: relative;
 }
 
-.input-icon i {
+.icono-entrada i {
     position: absolute;
     top: 50%;
     right: 15px;
@@ -115,13 +115,13 @@ body {
     color: var(--color-borde);
 }
 
-/* 📱 RESPONSIVE */
+/*RESPONSIVE */
 @media (max-width: 576px) {
-    .form-content {
+    .contenido-formulario {
         padding: 20px;
     }
     
-    .header-edicion {
+    .encabezado-edicion {
         padding: 15px;
     }
 }

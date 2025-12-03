@@ -1,6 +1,6 @@
 // Efecto de carga futurista
         document.addEventListener('DOMContentLoaded', () => {
-            const items = document.querySelectorAll('.historial-item');
+            const items = document.querySelectorAll('.elemento-historial');
             items.forEach((item, index) => {
                 setTimeout(() => {
                     item.style.opacity = '1';

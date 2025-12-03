@@ -1,8 +1,8 @@
 <?php
-    $serverName = "bhxzxm0uqe9hklt6iqhf-mysql.services.clever-cloud.com";
-    $databaseName = "bhxzxm0uqe9hklt6iqhf";
-    $username = "uqvtesdsi5ueisce";
-    $password = "xW4pJ2SyGuIwrrBBrBVk";
+    $serverName = "b0be6jhnwgtc4fumfrjj-mysql.services.clever-cloud.com";
+    $databaseName = "b0be6jhnwgtc4fumfrjj";
+    $username = "usuqxwwcto5notlo";
+    $password = "XJgbBQJq0XKE0DUPrCBn";
 
     try {
         $con = new mysqli($serverName, $username, $password, $databaseName);

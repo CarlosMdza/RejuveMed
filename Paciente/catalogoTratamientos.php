@@ -6,7 +6,7 @@
 
     $user_data = check_login($con);
 
-    // Fetch data from the "Tratamientos" table
+    //obtener información de la tabla tratamientos
     $query = "SELECT IDtratamiento, nombre, imagenURL FROM Tratamientos";
     $result = mysqli_query($con, $query);
 
@@ -28,31 +28,31 @@
     <link rel="stylesheet" href="../css/Medico/catalogoTratamientos.css">
 </head>
 <body>
-    <div class="header-container">
-        <div class="container">
-            <h1 class="text-center mb-0">Hola, <?php echo $user_data['nombre']; ?></h1>
-            <button class="profile-button" onclick="window.location.href='../verPerfil.php'">
+    <div class="contenedor-encabezado">
+        <div class="contenedor">
+            <h1 class="centrar-texto mb-0">Hola, <?php echo $user_data['nombre']; ?></h1>
+            <button class="boton-perfil" onclick="window.location.href='../verPerfil.php'">
                 <i class="fas fa-user-circle"></i> Hola, <?php echo $user_data['nombre']; ?>
             </button>
         </div>
     </div>
 
     <!-- Botones principales -->
-    <div class="buttons-container">
-        <button class="main-button" onclick="window.location.href='pacienteAgendarCita.php'">
+    <div class="contenedor-botones">
+        <button class="boton-principal" onclick="window.location.href='pacienteAgendarCita.php'">
             <i class="fas fa-calendar-plus"></i> Agendar una cita
         </button>
         
-        <button class="main-button" onclick="window.location.href='verCitas_Paciente.php'">
+        <button class="boton-principal" onclick="window.location.href='verCitas_Paciente.php'">
             <i class="fas fa-calendar-check"></i> Ver citas agendadas
         </button>
 
       <!-- Botón de Ver Historial -->
-    <button class="main-button" onclick="window.location.href='VerHistorial_Paciente.php'">
+    <button class="boton-principal" onclick="window.location.href='VerHistorial_Paciente.php'">
         <i class="fas fa-history"></i> Ver Historial Clínico
     </button>
 
-    <button class="main-button" onclick="window.location.href='calendario_Paciente.php'">
+    <button class="boton-principal" onclick="window.location.href='calendario_Paciente.php'">
         <i class="fas fa-calendar"></i> Calendario
     </button>
 </div>
@@ -62,11 +62,11 @@
 
 
     <!-- Tratamientos con imágenes -->
-    <div class="treatments">
+    <div class="tratamientos">
         <?php
             // Loop through the fetched data and display each treatment
             while ($row = mysqli_fetch_assoc($result)) {
-                echo "<div class='treatment'>";
+                echo "<div class='tratamiento'>";
                 echo "<h3>" . htmlspecialchars($row['nombre']) . "</h3>";
                 echo "<img src='" . htmlspecialchars($row['imagenURL']) . "' alt='" . htmlspecialchars($row['nombre']) . "'>";
                 echo "<form action='detalleTratamiento.php' method='GET'>";

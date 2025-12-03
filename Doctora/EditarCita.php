@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
     $estado = $_POST['estado'];
     $tratamiento_id = $_POST['tratamiento'];
 
-    // Fetch the duration of the selected tratamiento
+    //duración del tratamiento seleccionado
     $query = "SELECT duracion FROM Tratamientos WHERE IDtratamiento = ?";
     $stmt = $con->prepare($query);
     $stmt->bind_param("i", $tratamiento_id);
@@ -58,31 +58,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
     $stmt->fetch();
     $stmt->close();
 
-    // Combine date and time into a single datetime value
+    //combinar fecha y hora en un solo valor tipo datetime
     $datetime = $fecha . ' ' . $hora;
 
-    // Calculate fechaFin by adding the duration to the start time
+    //calcular fechaFin contando desde la fecha y hora inicial
     $startDateTime = new DateTime($datetime);
     $startDateTime->modify("+$duracion hours");
     $fechaFin = $startDateTime->format('Y-m-d H:i:s');
 
-    // Get the current date
+    //fecha actual
     $currentDate = date('Y-m-d');
 
-    // Validate the date
+    //validar fecha
     if ($fecha <= $currentDate) {
         $mensaje = "La fecha tiene que ser después de mañana como mínimo.";
     }
 
-    // Validate the date
+    //validar fecha
     if ($fecha <= $currentDate) {
         $mensaje = "La fecha debe ser un día futuro. No puede ser hoy ni una fecha pasada.";
     }
-    // Validate the hour range
+    //validar rango de hora
     elseif ($hora < "10:00:00" || $hora > "18:00:00" || $startDateTime->format('H:i') > "18:00") {
         $mensaje = "La hora debe estar entre las 10:00 AM y las 6:00 PM.";
     }
-    // Check for overlapping appointments
+    //validar solapamiento de citas
     else {
         $query = "SELECT * FROM Citas WHERE 
                   (fecha <= ? AND fechaFin >= ?) AND IDcita != ? AND estado = 'Pendiente'";
@@ -95,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
         if ($overlapping->num_rows > 0) {
             $mensaje = "Ya existe una cita en ese horario. Por favor, elija otro horario.";
         } else {
-            // Update the cita in the database
+            //actualizar la cita en la base de datos
             $query = "UPDATE Citas SET fecha = ?, fechaFin = ?, estado = ?, IDtratamiento = ? WHERE IDcita = ?";
             $stmt = $con->prepare($query);
             $stmt->bind_param("sssii", $datetime, $fechaFin, $estado, $tratamiento_id, $cita_id);
@@ -122,38 +122,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
 
 </head>
 <body>
-    <div class="container">
+    <div class="contenedor">
         <h1><i class="fas fa-calendar-edit"></i> Editar Cita</h1>
         
         <?php if (!empty($mensaje)): ?>
-            <div class="alert alert-<?= strpos($mensaje, 'Error') !== false ? 'danger' : 'success' ?>">
+            <div class="alerta alerta-<?= strpos($mensaje, 'Error') !== false ? 'peligro' : 'exito' ?>">
                 <i class="fas <?= strpos($mensaje, 'Error') !== false ? 'fa-exclamation-circle' : 'fa-check-circle' ?>"></i>
                 <?= htmlspecialchars($mensaje) ?>
             </div>
         <?php endif; ?>
         
         <?php if (empty($cita)): ?>
-            <div class="alert alert-danger">
+            <div class="alerta alerta-peligro">
                 <i class="fas fa-exclamation-circle"></i>
                 Cita no encontrada
             </div>
         <?php else: ?>
-            <div class="patient-card">
+            <div class="tarjeta-paciente">
                 <h2><i class="fas fa-user-injured"></i> Información del Paciente</h2>
-                <div class="patient-info">
-                    <div class="info-item">
-                        <span class="info-label">Nombre completo</span>
-                        <span class="info-value"><?= htmlspecialchars($cita['paciente_nombre']) ?></span>
+                <div class="info-paciente">
+                    <div class="elemento-info">
+                        <span class="etiqueta-info">Nombre completo</span>
+                        <span class="valor-info"><?= htmlspecialchars($cita['paciente_nombre']) ?></span>
                     </div>
                     
-                    <div class="info-item">
-                        <span class="info-label">Tratamiento actual</span>
-                        <span class="info-value"><?= htmlspecialchars($cita['tratamiento_nombre']) ?></span>
+                    <div class="elemento-info">
+                        <span class="etiqueta-info">Tratamiento actual</span>
+                        <span class="valor-info"><?= htmlspecialchars($cita['tratamiento_nombre']) ?></span>
                     </div>
                     
-                    <div class="info-item">
-                        <span class="info-label">Estado de la cita</span>
-                        <span class="status-badge status-<?= strtolower($cita['estado']) ?>">
+                    <div class="elemento-info">
+                        <span class="etiqueta-info">Estado de la cita</span>
+                        <span class="insignia-estado estado-<?= strtolower($cita['estado']) ?>">
                             <i class="fas <?= 
                                 $cita['estado'] == 'Pendiente' ? 'fa-clock' : 
                                 ($cita['estado'] == 'Cancelada' ? 'fa-times-circle' : 'fa-check-circle') 
@@ -164,24 +164,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                 </div>
             </div>
             
-            <div class="form-container">
+            <div class="contenedor-formulario">
                 <form method="POST">
                     <input type="hidden" name="cita_id" value="<?= $cita['IDcita'] ?>">
                     
-                    <div class="form-grid">
-                        <div class="form-group">
+                    <div class="grid-formulario">
+                        <div class="grupo-formulario">
                             <label for="fecha"><i class="far fa-calendar-alt"></i> Fecha*</label>
                             <input type="date" id="fecha" name="fecha" required 
                                    value="<?= htmlspecialchars(date('Y-m-d', strtotime($cita['fecha']))) ?>">
                         </div>
                         
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="hora"><i class="far fa-clock"></i> Hora*</label>
                             <input type="time" id="hora" name="hora" required 
                                    value="<?= htmlspecialchars(date('H:i', strtotime($cita['fecha']))) ?>">
                         </div>
                         
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="tratamiento"><i class="fas fa-pills"></i> Tratamiento*</label>
                             <select id="tratamiento" name="tratamiento" required>
                                 <?php foreach ($tratamientos as $tratamiento): ?>
@@ -194,7 +194,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                             </select>
                         </div>
                         
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="estado"><i class="fas fa-info-circle"></i> Estado*</label>
                             <select id="estado" name="estado" required>
                                 <option value="Pendiente" <?= $cita['estado'] == 'Pendiente' ? 'selected' : '' ?>>Pendiente</option>
@@ -203,23 +203,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                             </select>
                         </div>
                         
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="duracion"><i class="fas fa-hourglass-half"></i> Duración</label>
                             <input type="text" id="duracion" name="duracion" readonly 
                                    value="<?= htmlspecialchars($tratamientos[array_search($cita['IDtratamiento'], array_column($tratamientos, 'IDtratamiento'))]['duracion'] ?? '') ?> horas">
                         </div>
                         
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="fechaFin"><i class="fas fa-stopwatch"></i> Hora de Fin</label>
                             <input type="text" id="fechaFin" name="fechaFin" readonly>
                         </div>
                     </div>
                     
-                    <div class="button-group">
-                        <a href="verCitasPacientes_Doctora.php" class="btn btn-secondary">
+                    <div class="grupo-botones">
+                        <a href="verCitasPacientes_Doctora.php" class="boton boton-secundario">
                             <i class="fas fa-arrow-left"></i> Cancelar
                         </a>
-                        <button type="submit" name="actualizar_cita" class="btn btn-primary">
+                        <button type="submit" name="actualizar_cita" class="boton boton-primario">
                             <i class="fas fa-save"></i> Guardar Cambios
                         </button>
                     </div>

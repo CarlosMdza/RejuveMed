@@ -11,7 +11,7 @@ body {
     color: #333;
 }
 
-.container {
+.contenedor {
     width: 80%;
     margin: 0 auto;
     padding: 20px;
@@ -30,7 +30,7 @@ h1 {
     margin-bottom: 20px;
 }
 
-.btn {
+.boton {
     margin: 10px;
     padding: 10px 20px;
     background-color: rgb(45, 153, 165);
@@ -41,7 +41,7 @@ h1 {
     font-size: 16px;
 }
 
-.btn:hover {
+.boton:hover {
     background-color: rgb(45, 153, 165);
 }
 

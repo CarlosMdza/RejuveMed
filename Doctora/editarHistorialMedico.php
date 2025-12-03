@@ -3,11 +3,11 @@ session_start();
 
 include("../connection.php");
 
-// Check if the ID is provided in the URL
+//revisando si el id viene en el url
 if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     $id_paciente = $_GET['id'];
 
-    // Fetch the current data from the Historial Medico table
+    //recuperar el historial médico existente
     $query = "SELECT * FROM `Historial Medico` WHERE IDpaciente = ? LIMIT 1";
     $stmt = $con->prepare($query);
     $stmt->bind_param("i", $id_paciente);
@@ -24,7 +24,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     die("ID de paciente no válido.");
 }
 
-// Fetch the patient's name from the Pacientes table
+//obtener el nombre del paciente desde la tabla Pacientes
 $query_paciente = "SELECT nombre FROM Pacientes WHERE IDpaciente = ? LIMIT 1";
 $stmt = $con->prepare($query_paciente);
 $stmt->bind_param("i", $id_paciente);
@@ -38,10 +38,10 @@ if ($result_paciente && $result_paciente->num_rows > 0) {
 }
 $stmt->close();
 
-// Get the current system date
+//obtener la fecha actual del sistema
 $currentDate = date('Y-m-d');
 
-// Fetch the cita with the same date and matching IDpaciente
+//obtener la cita con la misma fecha y id del paciente
 $query_cita = "SELECT c.IDcita, c.fecha, c.estado, t.nombre as tratamiento, t.duracion 
                FROM Citas c
                JOIN Tratamientos t ON c.IDtratamiento = t.IDtratamiento
@@ -59,7 +59,7 @@ $stmt->close();
 
 // Procesar eliminación del historial
 if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['delete'])) {
-    // 1. Primero archivamos en la tabla Archivo
+    //primero archivamos en la tabla Archivo
     $query_archivar = "INSERT INTO Archivo (IDpaciente, detalles) VALUES (?, ?)";
     $stmt = $con->prepare($query_archivar);
     $stmt->bind_param("is", $id_paciente, $historial['detalles']);
@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['delete'])) {
     $stmt->close();
     
     if ($archivado) {
-        // 2. Luego eliminamos el registro original
+        //luego eliminamos el registro original
         $query_eliminar = "DELETE FROM `Historial Medico` WHERE IDpaciente = ?";
         $stmt = $con->prepare($query_eliminar);
         $stmt->bind_param("i", $id_paciente);
@@ -88,11 +88,11 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['delete'])) {
     exit;
 }
 
-// Handle form submission to update the historial medico and cita
+//manejar la información del formulario para actualizar el historial médico y cita
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['delete'])) {
     $detalles = $_POST['detalles'];
 
-    // Update the Historial Médico
+    //actualizando el Historial Médico
     if (!empty($detalles)) {
         $query = "UPDATE `Historial Medico` SET detalles = ? WHERE IDpaciente = ?";
         $stmt = $con->prepare($query);
@@ -109,7 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['delete'])) {
         echo "<script>alert('El campo de detalles no puede estar vacío.');</script>";
     }
 
-    // Update the Cita (if available)
+    //actualizando la cita (si está disponible)
     if (isset($_POST['id_cita']) && isset($_POST['estado'])) {
         $new_estado = $_POST['estado'];
         $id_cita = $_POST['id_cita'];
@@ -127,7 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['delete'])) {
         $stmt->close();
     }
 
-    // Display success or error messages
+    //mostrar mensajes de éxito o error
     if ($historial_updated || $cita_updated) {
         echo "<script>alert('Cambios guardados exitosamente.'); window.location.href='editarHistorialMedico.php?id=$id_paciente';</script>";
     } else {
@@ -148,63 +148,63 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['delete'])) {
 <body>
     <div class="contenedor-principal">
         <div class="contenedor-edicion">
-            <div class="header-edicion">
+            <div class="encabezado-edicion">
                 <h1 class="titulo-edicion">
                     <i class="fas fa-notes-medical"></i> Editar Historial Médico
                 </h1>
             </div>
             
-            <div class="form-content">
+            <div class="contenido-formulario">
                 <form method="post">
-                    <!-- Left Form: Editar Historial Médico -->
-                    <div class="form-group">
+                    <!--formulario Editar Historial Médico -->
+                    <div class="grupo-formulario">
                         <label for="id_paciente">ID del Paciente</label>
-                        <input type="text" class="form-control" id="id_paciente" name="id_paciente" 
+                        <input type="text" class="control-formulario" id="id_paciente" name="id_paciente" 
                                value="<?php echo htmlspecialchars($id_paciente); ?>" readonly>
                     </div>
 
-                    <div class="form-group">
+                    <div class="grupo-formulario">
                         <label for="nombre">Nombre del Paciente</label>
-                        <input type="text" class="form-control" id="nombre" name="nombre" 
+                        <input type="text" class="control-formulario" id="nombre" name="nombre" 
                                value="<?php echo htmlspecialchars($paciente['nombre']); ?>" readonly>
                     </div>
 
-                    <div class="form-group">
+                    <div class="grupo-formulario">
                         <label for="detalles">Detalles del Historial Médico</label>
-                        <textarea class="form-control" id="detalles" name="detalles" rows="6" required><?php 
+                        <textarea class="control-formulario" id="detalles" name="detalles" rows="6" required><?php 
                             echo htmlspecialchars($historial['detalles']); 
                         ?></textarea>
                     </div>
 
-                    <!-- Right Form: Cita del Día -->
+                    <!--formulario Cita del Día -->
                     <?php if ($cita): ?>
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="id_cita">ID de la Cita</label>
-                            <input type="text" class="form-control" id="id_cita" name="id_cita" 
+                            <input type="text" class="control-formulario" id="id_cita" name="id_cita" 
                                    value="<?php echo htmlspecialchars($cita['IDcita']); ?>" readonly>
                         </div>
 
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="fecha_cita">Fecha de la Cita</label>
-                            <input type="text" class="form-control" id="fecha_cita" name="fecha_cita" 
+                            <input type="text" class="control-formulario" id="fecha_cita" name="fecha_cita" 
                                    value="<?php echo htmlspecialchars(date('d/m/Y', strtotime($cita['fecha']))); ?>" readonly>
                         </div>
 
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="tratamiento">Tratamiento</label>
-                            <input type="text" class="form-control" id="tratamiento" name="tratamiento" 
+                            <input type="text" class="control-formulario" id="tratamiento" name="tratamiento" 
                                    value="<?php echo htmlspecialchars($cita['tratamiento']); ?>" readonly>
                         </div>
 
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="duracion">Duración</label>
-                            <input type="text" class="form-control" id="duracion" name="duracion" 
+                            <input type="text" class="control-formulario" id="duracion" name="duracion" 
                                    value="<?php echo htmlspecialchars($cita['duracion'] . ' horas'); ?>" readonly>
                         </div>
 
-                        <div class="form-group">
+                        <div class="grupo-formulario">
                             <label for="estado">Estado</label>
-                            <select class="form-control" id="estado" name="estado">
+                            <select class="control-formulario" id="estado" name="estado">
                                 <option value="Pendiente" <?php echo ($cita['estado'] === 'Pendiente') ? 'selected' : ''; ?>>Pendiente</option>
                                 <option value="Cancelada" <?php echo ($cita['estado'] === 'Cancelada') ? 'selected' : ''; ?>>Cancelada</option>
                                 <option value="Completada" <?php echo ($cita['estado'] === 'Completada') ? 'selected' : ''; ?>>Completada</option>
@@ -212,16 +212,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['delete'])) {
                         </div>
                     <?php endif; ?>
 
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="boton boton-primario">
                         <i class="fas fa-save"></i> Guardar Cambios
                     </button>
 
-                    <button type="submit" name="delete" class="btn btn-primary" style="background-color: var(--color-error);"
+                    <button type="submit" name="delete" class="boton boton-primario" style="background-color: var(--color-error);"
                             onclick="return confirm('¿Estás seguro de que deseas eliminar este historial médico?');">
                         <i class="fas fa-trash"></i> Eliminar Historial
                     </button>
                     
-                    <a href="tablaPacientes.php" class="btn-link">
+                    <a href="tablaPacientes.php" class="boton-enlace">
                         <i class="fas fa-arrow-left"></i> Volver a la lista de pacientes
                     </a>
                 </form>

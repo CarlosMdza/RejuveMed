@@ -1,5 +1,5 @@
 /* =========================
-   🌍 GLOBAL.CSS
+GLOBAL.CSS
 ========================= */
 
 :root {
@@ -31,7 +31,7 @@ body {
     padding: 20px;
 }
 
-/* ====== Containers ====== */
+/* Contenedores */
 .contenedor-registro {
     background-color: var(--color-fondo);
     border-radius: 10px;
@@ -41,7 +41,7 @@ body {
     overflow: hidden;
 }
 
-.header-registro {
+.encabezado-registro {
     background-color: var(--color-primario);
     color: white;
     padding: 20px;
@@ -53,16 +53,16 @@ body {
     font-weight: 600;
 }
 
-/* ====== Form ====== */
-.form-content {
+/* Formulario */
+.contenido-formulario {
     padding: 30px;
 }
 
-.form-group {
+.grupo-formulario {
     margin-bottom: 20px;
 }
 
-.form-group label {
+.grupo-formulario label {
     display: block;
     margin-bottom: 8px;
     color: var(--color-texto);
@@ -70,7 +70,7 @@ body {
 }
 
 /* Inputs */
-.form-control,
+.control-formulario,
 .textarea-control {
     width: 100%;
     padding: 12px 15px;
@@ -80,21 +80,21 @@ body {
     transition: border-color 0.3s;
 }
 
-.form-control:focus,
+.control-formulario:focus,
 .textarea-control:focus {
     border-color: var(--color-primario);
     outline: none;
     box-shadow: 0 0 0 3px rgba(26, 55, 181, 0.1);
 }
 
-/* Textarea */
+/*textarea*/
 .textarea-control {
     min-height: 100px;
     resize: vertical;
 }
 
-/* Buttons */
-.btn {
+/*botones*/
+.boton {
     display: inline-block;
     padding: 12px 20px;
     border-radius: 6px;
@@ -106,17 +106,17 @@ body {
     border: none;
 }
 
-.btn-primary {
+.boton-primario {
     background-color: var(--color-primario);
     color: white;
     width: 100%;
 }
 
-.btn-primary:hover {
+.boton-primario:hover {
     filter: brightness(0.85);
 }
 
-.btn-link {
+.boton-enlace {
     color: var(--color-primario);
     text-decoration: none;
     font-size: 14px;
@@ -124,16 +124,16 @@ body {
     display: inline-block;
 }
 
-.btn-link:hover {
+.boton-enlace:hover {
     text-decoration: underline;
 }
 
-/* Icon Inputs */
-.input-icon {
+/* Icon Inputs*/
+.icono-entrada {
     position: relative;
 }
 
-.input-icon i {
+.icono-entrada i {
     position: absolute;
     top: 50%;
     right: 15px;
@@ -141,13 +141,13 @@ body {
     color: var(--color-borde);
 }
 
-/* Mobile */
+/* móvil */
 @media (max-width: 576px) {
-    .form-content {
+    .contenido-formulario {
         padding: 20px;
     }
 
-    .header-registro {
+    .encabezado-registro {
         padding: 15px;
     }
 }

@@ -1,12 +1,12 @@
 :root {
-            --primary-color: #4a6fa5;
-            --secondary-color: #6b8cae;
-            --accent-color: #4a6fa5; 
-            --light-color: #f8f9fa;
-            --dark-color: #343a40;
-            --success-color: #28a745;
-            --border-radius: 8px;
-            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --color-primario: #4a6fa5;
+            --color-secundario: #6b8cae;
+            --color-acento: #4a6fa5; 
+            --color-claro: #f8f9fa;
+            --color-oscuro: #343a40;
+            --color-exito: #28a745;
+            --radio-borde: 8px;
+            --sombra-caja: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
         
         
@@ -26,10 +26,10 @@
             padding: 20px;
         }
 
-        .profile-container {
+        .contenedor-perfil {
             background-color: white;
-            border-radius: var(--border-radius);
-            box-shadow: var(--box-shadow);
+            border-radius: var(--radio-borde);
+            box-shadow: var(--sombra-caja);
             width: 100%;
             max-width: 600px;
             padding: 30px;
@@ -37,7 +37,7 @@
             overflow: hidden;
         }
 
-        .profile-header {
+        .encabezado-perfil {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -46,13 +46,13 @@
             border-bottom: 1px solid #eee;
         }
 
-        .form-title {
-            color: var(--primary-color);
+        .titulo-formulario {
+            color: var(--color-primario);
             font-size: 24px;
             font-weight: 600;
         }
 
-        .user-type-badge {
+        .insignia-tipo-usuario {
             background-color: var(--user-type-color);
             color: white;
             padding: 5px 10px;
@@ -61,25 +61,25 @@
             font-weight: 500;
         }
 
-        .profile-details {
+        .detalles-perfil {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
         }
 
-        .detail-item {
+        .elemento-detalle {
             margin-bottom: 15px;
         }
 
-        .detail-label {
+        .etiqueta-detalle {
             display: block;
-            color: var(--secondary-color);
+            color: var(--color-secundario);
             font-size: 14px;
             margin-bottom: 5px;
             font-weight: 500;
         }
 
-        .password-container {
+        .contenedor-contrasena {
             position: relative;
             grid-column: span 2;
         }
@@ -95,12 +95,12 @@ button {
     align-items: centerS;
 }
 
-        .password-wrapper {
+        .envoltura-contrasena {
     position: relative;
     width: 100%;
 }
 
-.btn-toggle-password {
+.boton-alternar-contrasena {
     position: absolute;
     right: 10px;
     top: 50%;
@@ -112,17 +112,17 @@ button {
     color: #555;
 }
 
-.btn.toggle-password:hover {
+.boton.alternar-contrasena:hover {
     color: #000;
 }
 
-        .btn-edit-password {
+        .boton-editar-contrasena {
             width: 100%;
             padding: 12px;
-            background-color: var(--success-color);
+            background-color: var(--color-exito);
             color: white;
             border: none;
-            border-radius: var(--border-radius);
+            border-radius: var(--radio-borde);
             font-size: 16px;
             font-weight: 500;
             cursor: pointer;
@@ -134,17 +134,17 @@ button {
             margin-bottom: 15px;
         }
     
-        .btn-edit-password:hover {
+        .boton-editar-contrasena:hover {
             background-color: #218838;
         }
         
-        .btn-salir {
+        .boton-salir {
             width: 100%;
             padding: 12px;
-            background-color: var(--accent-color);
+            background-color: var(--color-acento);
             color: white;
             border: none;
-            border-radius: var(--border-radius);
+            border-radius: var(--radio-borde);
             font-size: 16px;
             font-weight: 500;
             cursor: pointer;
@@ -155,18 +155,18 @@ button {
             gap: 8px;
         }
 
-        .btn-salir:hover {
+        .boton-salir:hover {
             background-color: #3a5a8a; 
         }
 
 
-        .btn-volver {
+        .boton-volver {
             width: 100%;
             padding: 12px;
             background-color: #6c757d;
             color: white;
             border: none;
-            border-radius: var(--border-radius);
+            border-radius: var(--radio-borde);
             font-size: 16px;
             font-weight: 500;
             cursor: pointer;
@@ -178,15 +178,15 @@ button {
             margin-top: 10px;
         }
         
-        .btn-volver:hover {
+        .boton-volver:hover {
             background-color: #5a6268;
         }
 
-        textarea.detail-value {
+        textarea.valor-detalle {
             resize: none;
         }
 
-.input {
+.entrada {
     width: 100%;
     padding: 10px;
     border: 2px solid #000;
@@ -196,11 +196,11 @@ button {
 }
 
         @media (max-width: 768px) {
-            .profile-details {
+            .detalles-perfil {
                 grid-template-columns: 1fr;
             }
             
-            .password-container {
+            .contenedor-contrasena {
                 grid-column: span 1;
             }
         }

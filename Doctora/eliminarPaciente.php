@@ -16,14 +16,14 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     $id_paciente = $_GET['id'];
     $fecha_actual = date('Y-m-d H:i:s'); // Fecha actual para el campo fecha_archivado
 
-    // 1. Obtener datos del paciente
+    //obtener datos del paciente
     $query_paciente = "SELECT nombre, telefono, edad FROM Pacientes WHERE IDpaciente = $id_paciente";
     $result_paciente = mysqli_query($con, $query_paciente);
     
     if(mysqli_num_rows($result_paciente) > 0) {
         $paciente = mysqli_fetch_assoc($result_paciente);
         
-        // 2. Obtener historial médico si existe
+        //obtener historial médico si existe
         $detalles = "No tiene historial médico";
         $query_historial = "SELECT detalles FROM `Historial Medico` WHERE IDpaciente = $id_paciente";
         $result_historial = mysqli_query($con, $query_historial);
@@ -33,7 +33,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
             $detalles = $historial['detalles'];
         }
         
-        // 3. Insertar en tabla Archivo con todos los campos
+        //insertar en tabla Archivo con todos los campos
         $query_archivar = "INSERT INTO Archivo (
                             IDpaciente, 
                             nombre, 
@@ -59,7 +59,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
             exit();
         }
         
-        // 4. Eliminar el historial médico si existe
+        //eliminar el historial médico si existe
         $query_delete_historial = "DELETE FROM `Historial Medico` WHERE IDpaciente = $id_paciente";
         mysqli_query($con, $query_delete_historial);
         
@@ -67,7 +67,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
         $query_delete_citas = "DELETE FROM Citas WHERE IDpaciente = $id_paciente";
         mysqli_query($con, $query_delete_citas);
 
-        // 5. Eliminar el paciente
+        //eliminar el paciente
         $query_delete_paciente = "DELETE FROM Pacientes WHERE IDpaciente = $id_paciente";
         $result_delete = mysqli_query($con, $query_delete_paciente);
 

@@ -26,17 +26,17 @@
 </head>
 <body>
 
-<div class="header-container">
+<div class="contenedor-encabezado">
         <div class="container">
             <h1 class="text-center mb-0"><i class="fa-solid fa-user"></i>Pacientes</h1>
-            <button class="profile-button" onclick="window.location.href='../verPerfil.php'">
+            <button class="boton-perfil" onclick="window.location.href='../verPerfil.php'">
                 <i class="fas fa-user-circle"></i> Mi Perfil
             </button>
         </div>
     </div>
 
-    <div class="nav-buttons">
-        <button class="nav-button" onclick="window.location.href='verCitasPacientes_Personal.php'">
+    <div class="botones-navegacion">
+        <button class="boton-navegacion" onclick="window.location.href='verCitasPacientes_Personal.php'">
             <i class="fas fa-calendar-alt"></i> Citas
         </button>
     </div>

@@ -18,7 +18,7 @@
         }
 
         
-        .header-container {
+        .contenedor-encabezado {
             background-color: var(--color-primario);
             color: white;
             padding: 15px 0;
@@ -26,12 +26,12 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
-        .header-container h1 {
+        .contenedor-encabezado h1 {
             color:rgb(255, 255, 255); 
         }
 
 
-        .nav-buttons {
+        .botones-navegacion {
             display: flex;
             gap: 10px;
             justify-content: center;
@@ -39,7 +39,7 @@
             flex-wrap: wrap;
         }
 
-        .nav-button {
+        .boton-navegacion {
             background-color: var(--color-primario);
             color: white;
             border: none;
@@ -49,12 +49,12 @@
             transition: all 0.3s;
         }
 
-        .nav-button:hover {
+        .boton-navegacion:hover {
             background-color: #142a8a;
             transform: translateY(-2px);
         }
 
-        .profile-button {
+        .boton-perfil {
             background-color: white;
             color: var(--color-primario);
             border: none;
@@ -68,7 +68,7 @@
             right: 15px;
         }
 
-        .profile-button:hover {
+        .boton-perfil:hover {
             background-color: #f0f0f0;
             transform: translateY(-2px);
         }
@@ -126,7 +126,7 @@
             background-color: rgba(26, 55, 181, 0.03);
         }
 
-        .action-link {
+        .enlace-accion {
             font-size: 0.8rem;
             padding: 3px 6px;
             margin: 0 2px;
@@ -134,24 +134,24 @@
             text-decoration: none;
         }
 
-        .action-link.delete {
+        .enlace-accion.delete {
             color: var(--color-error);
         }
 
-        .action-link:hover {
+        .enlace-accion:hover {
             text-decoration: underline;
         }
 
-        .action-link i {
+        .enlace-accion i {
             margin-right: 3px;
         }
 
-        .add-button {
+        .boton-agregar {
             text-align: center;
             margin: 20px 0;
         }
 
-        .add-button button {
+        .boton-agregar button {
             background-color: var(--color-exito);
             color: white;
             border: none;
@@ -161,12 +161,12 @@
             transition: all 0.3s;
         }
 
-        .add-button button:hover {
+        .boton-agregar button:hover {
             background-color: #218838;
             transform: translateY(-2px);
         }
 
-        .back-button {
+        .boton-regresar {
             position: fixed;
             bottom: 20px;
             left: 20px;
@@ -181,7 +181,7 @@
             z-index: 1000;
         }
 
-        .back-button:hover {
+        .boton-regresar:hover {
             background-color: #1e50d1;
             transform: translateY(-2px);
             color: white;
@@ -196,7 +196,7 @@
                 padding: 6px 4px;
             }
             
-            .nav-button, .add-button button {
+            .boton-navegacion, .boton-agregar button {
                 padding: 6px 12px;
                 font-size: 0.8rem;
             }
@@ -208,7 +208,7 @@
                 border-radius: 0;
             }
             
-            .profile-button {
+            .boton-perfil {
                 position: relative;
                 top: auto;
                 right: auto;
@@ -217,7 +217,7 @@
                 width: fit-content;
             }
             
-            .back-button {
+            .boton-regresar {
                 position: relative;
                 bottom: auto;
                 left: auto;

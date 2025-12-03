@@ -229,14 +229,14 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         </div>
         
         <form method="POST" class="appointment-form" onsubmit="return validateForm()">
-            <div class="form-group">
+            <div class="grupo-formulario">
                 <label for="paciente"><i class="fas fa-user"></i> Paciente*</label>
                 <input type="text" id="paciente" name="paciente" placeholder="Buscar paciente..." autocomplete="off">
                 <input type="hidden" id="IDpaciente" name="IDpaciente">
             </div>
             
             <div class="form-row">
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="fecha"><i class="far fa-calendar-alt"></i> Fecha*</label>
                     <input type="date" id="fecha" name="fecha" required min="<?php 
                         $minDate = new DateTime('now');
@@ -245,7 +245,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
                     ?>">
                 </div>
                 
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="hora"><i class="far fa-clock"></i> Hora*</label>
                     <select id="hora" name="hora" required>
                         <option value="">Seleccione una hora</option>
@@ -280,17 +280,17 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
                     <input type="hidden" id="duracion" name="duracion">
                 </div>
                 
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="fechaFin"><i class="fas fa-stopwatch"></i> Hora de Fin</label>
                     <input type="text" id="fechaFin" name="fechaFin" readonly>
                 </div>
             </div>
             
             <div class="button-group">
-                <a href="CtalogoRecepcionista.php" class="btn btn-secondary">
+                <a href="CtalogoRecepcionista.php" class="boton boton-secundario">
                     <i class="fas fa-arrow-left"></i> Regresar
                 </a>
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="boton boton-primario">
                     <i class="fas fa-calendar-check"></i> Agendar Cita
                 </button>
             </div>

@@ -21,41 +21,41 @@
     <link rel="stylesheet" href="../css/Medico/color_Tratamientos.css">
 </head>
 <body>
-    <div class="header-container">
-        <div class="container">
-            <h1 class="text-center mb-0"><i class="fas fa-prescription-bottle-alt"></i> Tratamientos Registrados</h1>
-            <button class="profile-button" onclick="window.location.href='../verPerfil.php'">
+    <div class="contenedor-encabezado">
+        <div class="contenedor">
+            <h1 class="centrar-texto mb-0"><i class="fas fa-prescription-bottle-alt"></i> Tratamientos Registrados</h1>
+            <button class="boton-perfil" onclick="window.location.href='../verPerfil.php'">
                 <i class="fas fa-user-circle"></i> Mi Perfil
             </button>
         </div>
     </div>
 
-    <div class="nav-buttons">
-        <button class="nav-button" onclick="window.location.href='tablaPersonal.php'">
+    <div class="botones-navegacion">
+        <button class="boton-navegacion" onclick="window.location.href='tablaPersonal.php'">
             <i class="fas fa-user-shield"></i> Personal
         </button>
-        <button class="nav-button" onclick="window.location.href='tablaPacientes.php'">
+        <button class="boton-navegacion" onclick="window.location.href='tablaPacientes.php'">
             <i class="fas fa-user-injured"></i> Pacientes
         </button>
-        <button class="nav-button" onclick="window.location.href='verCitasPacientes_Doctora.php'">
+        <button class="boton-navegacion" onclick="window.location.href='verCitasPacientes_Doctora.php'">
             <i class="fas fa-calendar-alt"></i> Citas
         </button>
-        <button class="nav-button" onclick="window.location.href='calendario.php'">
+        <button class="boton-navegacion" onclick="window.location.href='calendario.php'">
             <i class="fas fa-calendar-alt"></i> Calendario
         </button>
-        <button class="nav-button" onclick="window.location.href='HistorialArchivo.php'">
+        <button class="boton-navegacion" onclick="window.location.href='HistorialArchivo.php'">
             <i class="fas fa-user-injured"></i> Archivo
         </button>
     </div>
 
-    <div class="container">
-        <div class="card">
-            <div class="card-header">
+    <div class="contenedor">
+        <div class="tarjeta">
+            <div class="encabezado-tarjeta">
                 <h2 class="h6 mb-0">Listado de Tratamientos</h2>
             </div>
             <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover mb-0">
+                <div class="tabla-responsiva">
+                    <table class="tabla table-hover mb-0">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -76,8 +76,8 @@
                                     echo "<td>$".number_format($row['precio'], 2)."</td>";
                                     echo "<td>".$row['duracion']." ".($row['duracion'] == 1 ? "hora" : "horas")."</td>"; // Conditional for singular/plural
                                     echo "<td>";
-                                    echo "<a href='editarTratamiento.php?id=".$row['IDtratamiento']."' class='action-link' title='Editar'><i class='fas fa-edit'></i> Editar</a>";
-                                    echo "<a href='eliminarTratamiento.php?id=".$row['IDtratamiento']."' class='action-link delete' title='Eliminar' onclick='return confirm(\"¿Eliminar este tratamiento?\")'><i class='fas fa-trash-alt'></i> Eliminar</a>";
+                                    echo "<a href='editarTratamiento.php?id=".$row['IDtratamiento']."' class='boton-enlace' title='Editar'><i class='fas fa-edit'></i> Editar</a>";
+                                    echo "<a href='eliminarTratamiento.php?id=".$row['IDtratamiento']."' class='boton-enlace eliminar' title='Eliminar' onclick='return confirm(\"¿Eliminar este tratamiento?\")'><i class='fas fa-trash-alt'></i> Eliminar</a>";
                                     echo "</td>";
                                     echo "</tr>";
                                 }
@@ -88,7 +88,7 @@
             </div>
         </div>
         
-        <div class="add-button">
+        <div class="boton-agregar">
             <button onclick="window.location.href='registrarTratamiento.php'">
                 <i class="fas fa-plus-circle"></i> Registrar Nuevo Tratamiento
             </button>

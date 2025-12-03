@@ -212,7 +212,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
 
   <div class="main-content">
     <?php if (isset($paciente_actual)): ?>
-      <div class="patient-card">
+      <div class="tarjeta-paciente">
         <h2 class="card-title"><i class="fas fa-user-injured"></i> Información del Paciente</h2>
         
         <?php if (!empty($success_message)): ?>
@@ -226,19 +226,19 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
         <?php endif; ?>
 
         <div class="form-grid">
-          <div class="form-group">
+          <div class="grupo-formulario">
             <label for="nombre">Nombre</label>
             <input type="text" id="nombre" name="nombre" readonly
                    value="<?= htmlspecialchars($paciente_actual['nombre'] ?? '') ?>">
           </div>
 
-          <div class="form-group">
+          <div class="grupo-formulario">
             <label for="edad">Edad</label>
             <input type="text" id="edad" name="edad" readonly
                    value="<?= htmlspecialchars($paciente_actual['edad'] ?? '') ?>">
           </div>
 
-          <div class="form-group">
+          <div class="grupo-formulario">
             <label for="telefono">Teléfono</label>
             <input type="text" id="telefono" name="telefono" readonly
                    value="<?= htmlspecialchars($paciente_actual['telefono'] ?? '') ?>">
@@ -246,7 +246,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
         </div>
 
         <h3 class="section-title"><i class="fas fa-info-circle"></i> Detalles</h3>
-        <div class="form-group">
+        <div class="grupo-formulario">
           <textarea id="detalles" name="detalles" readonly><?= 
             htmlspecialchars($paciente_actual['detalles'] ?? '') 
           ?></textarea>
@@ -349,14 +349,14 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
           </div>
 
           <div class="form-actions">
-            <button type="submit" name="agendar_cita" class="btn btn-primary">
+            <button type="submit" name="agendar_cita" class="boton boton-primario">
               <i class="fas fa-calendar-plus"></i> Agendar Cita
             </button>
           </div>
         </form>
       </div>
     <?php else: ?>
-      <div class="patient-card">
+      <div class="tarjeta-paciente">
         <div class="empty-state">
           <i class="fas fa-user-injured"></i>
           <h2>Seleccione un paciente</h2>
@@ -366,8 +366,8 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
     <?php endif; ?>
   </div>
 
-  <div class="nav-buttons">
-    <button class="nav-button" onclick="window.location.href='CtalogoRecepcionista.php'">
+  <div class="botones-navegacion">
+    <button class="boton-navegacion" onclick="window.location.href='CtalogoRecepcionista.php'">
       <i class="fas fa-pills"></i> Tratamientos
     </button>
   </div>

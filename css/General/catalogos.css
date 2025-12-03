@@ -17,9 +17,9 @@ padding-bottom: 20px;
 }
 
 /* ========================== */
-/* HEADER                     */
+/* ENCABEZADO                 */
 /* ========================== */
-.header-container {
+.contenedor-encabezado {
 background-color: var(--color-primario);
 color: white;
 padding: 20px 0;
@@ -28,7 +28,7 @@ box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 position: relative;
 }
 
-.profile-button {
+.boton-perfil {
 background-color: white;
 color: var(--color-primario);
 border: none;
@@ -42,7 +42,7 @@ top: 20px;
 right: 20px;
 }
 
-.profile-button:hover {
+.boton-perfil:hover {
 background-color: var(--color-terciario);
 transform: translateY(-2px);
 }
@@ -50,14 +50,14 @@ transform: translateY(-2px);
 /* ========================== */
 /* BOTONES PRINCIPALES        */
 /* ========================== */
-.buttons-container {
+.contenedor-botones {
 display: flex;
 justify-content: center;
 gap: 15px;
 margin-top: 30px;
 }
 
-.main-button {
+.boton-principal {
 background-color: var(--color-primario);
 color: white;
 border: none;
@@ -69,15 +69,15 @@ transition: 0.3s ease;
 box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
-.main-button:hover {
+.boton-principal:hover {
 background-color: var(--color-hover);
 transform: translateY(-2px);
 }
 
-/* ========================== */
-/* TARJETAS DE TRATAMIENTO    */
-/* ========================== */
-.treatments {
+
+/* TARJETAS DE TRATAMIENTO */
+
+.tratamientos {
 display: flex;
 flex-wrap: wrap;
 justify-content: center;
@@ -86,7 +86,7 @@ margin-top: 30px;
 padding: 0 15px;
 }
 
-.treatment {
+.tratamiento {
 text-align: center;
 border: 1px solid var(--color-borde);
 border-radius: 12px;
@@ -98,12 +98,12 @@ overflow: hidden;
 box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
-.treatment:hover {
+.tratamiento:hover {
 transform: translateY(-10px);
 box-shadow: 0 10px 15px rgba(0,0,0,0.15);
 }
 
-.treatment img {
+.tratamiento img {
 width: 100%;
 height: 180px;
 object-fit: cover;
@@ -111,14 +111,14 @@ border-radius: 12px;
 margin-bottom: 15px;
 }
 
-.treatment h3 {
+.tratamiento h3 {
 font-size: 20px;
 color: var(--color-texto);
 font-weight: bold;
 margin-bottom: 15px;
 }
 
-.treatment button {
+.tratamiento button {
 background-color: var(--color-primario);
 color: white;
 border: none;
@@ -130,14 +130,14 @@ cursor: pointer;
 box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
-.treatment button:hover {
+.tratamiento button:hover {
 background-color: var(--color-hover);
 transform: translateY(-2px);
 }
 
-/* ========================== */
-/* OVERLAY DE CITAS           */
-/* ========================== */
+
+/*SUPERPOSICION DE CITAS*/
+
 .citas-overlay {
 display: none;
 position: fixed;
@@ -151,7 +151,7 @@ justify-content: center;
 align-items: center;
 }
 
-.citas-container {
+.citas-contenedor {
 background-color: white;
 border-radius: 12px;
 padding: 25px;
@@ -162,18 +162,18 @@ overflow-y: auto;
 box-shadow: 0 6px 16px rgba(0,0,0,0.25);
 }
 
-.citas-header {
+.citas-encabezado {
 display: flex;
 justify-content: space-between;
 align-items: center;
 margin-bottom: 20px;
 }
 
-.citas-header h2 {
+.citas-encabezado h2 {
 color: var(--color-primario);
 }
 
-.close-btn {
+.boton-cerrar {
 background: none;
 border: none;
 font-size: 26px;
@@ -204,29 +204,27 @@ color: #666;
 font-size: 0.9em;
 }
 
-.no-citas {
+.sin-citas {
 text-align: center;
 padding: 20px;
 color: #777;
 }
 
-/* ========================== */
-/* RESPONSIVE                 */
-/* ========================== */
+/*RESPONSIVIDAD  */
 @media (max-width: 768px) {
-.treatment {
+.tratamiento {
 width: 200px;
 }
 }
 
 @media (max-width: 576px) {
-.treatment {
+.tratamiento {
 width: 100%;
 max-width: 300px;
 }
 
 
-.profile-button {
+.boton-perfil {
     position: relative;
     right: auto;
     top: auto;

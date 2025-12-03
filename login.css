@@ -1,12 +1,12 @@
  :root {
-            --primary-color: #4a6fa5;
-            --secondary-color: #6b8cae;
-            --accent-color: #4a6fa5;
-            --light-color: #f8f9fa;
-            --dark-color: #343a40;
-            --success-color: #28a745;
-            --border-radius: 8px;
-            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --color-primario: #4a6fa5;
+            --color-secundario: #6b8cae;
+            --color-acento: #4a6fa5;
+            --color-claro: #f8f9fa;
+            --color-oscuro: #343a40;
+            --color-exito: #28a745;
+            --radio-borde: 8px;
+            --sombra-caja: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
         
         * {
@@ -25,136 +25,136 @@
             padding: 20px;
         }
         
-        .login-container {
+        .contenedor-login {
             background-color: white;
-            border-radius: var(--border-radius);
-            box-shadow: var(--box-shadow);
+            border-radius: var(--radio-borde);
+            box-shadow: var(--sombra-caja);
             width: 100%;
             max-width: 400px;
             overflow: hidden;
         }
         
-        .login-header {
-            background-color: var(--primary-color);
+        .encabezado-login {
+            background-color: var(--color-primario);
             padding: 25px;
             text-align: center;
             color: white;
         }
         
-        .login-header img {
+        .encabezado-login img {
             width: 80px;
             height: 80px;
             margin-bottom: 15px;
         }
         
-        .login-header h1 {
+        .encabezado-login h1 {
             font-size: 24px;
             font-weight: 600;
         }
         
-        .login-content {
+        .contenido-login {
             padding: 30px;
         }
         
-        .logo-container {
+        .contenedor-logo {
             text-align: center;
             margin-bottom: 25px;
         }
         
-        .logo-container img {
+        .contenedor-logo img {
             width: 150px;
             height: auto;
         }
         
-        .login-title {
+        .titulo-login {
             text-align: center;
-            color: var(--primary-color);
+            color: var(--color-primario);
             margin-bottom: 25px;
             font-size: 20px;
             font-weight: 500;
         }
         
-        .form-group {
+        .grupo-formulario {
             margin-bottom: 20px;
             position: relative;
         }
         
-        .form-group i {
+        .grupo-formulario i {
             position: absolute;
             left: 15px;
             top: 50%;
             transform: translateY(-50%);
-            color: var(--secondary-color);
+            color: var(--color-secundario);
         }
         
-        .form-input {
+        .entrada-formulario {
             width: 100%;
             padding: 12px 15px 12px 40px;
             border: 1px solid #ddd;
-            border-radius: var(--border-radius);
+            border-radius: var(--radio-borde);
             font-size: 15px;
             transition: all 0.3s;
         }
         
-        .form-input:focus {
-            border-color: var(--primary-color);
+        .entrada-formulario:focus {
+            border-color: var(--color-primario);
             outline: none;
             box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
         }
         
-        .btn {
+        .boton {
             width: 100%;
             padding: 12px;
             border: none;
-            border-radius: var(--border-radius);
+            border-radius: var(--radio-borde);
             font-size: 16px;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.3s;
         }
         
-        .btn-primary {
-            background-color: var(--primary-color);
+        .boton-primario {
+            background-color: var(--color-primario);
             color: white;
         }
         
-        .btn-primary:hover {
+        .boton-primario:hover {
             background-color: #3a5a8a;
             transform: translateY(-2px);
         }
         
-        .btn-secondary {
-            background-color: var(--light-color);
-            color: var(--dark-color);
+        .boton-secundario {
+            background-color: var(--color-claro);
+            color: var(--color-oscuro);
             margin-top: 10px;
         }
         
-        .btn-secondary:hover {
+        .boton-secundario:hover {
             background-color: #e9ecef;
         }
         
-        .forgot-password {
+        .olvido-contrasena {
             text-align: center;
             margin-top: 20px;
-            color: var(--secondary-color);
+            color: var(--color-secundario);
             font-size: 14px;
         }
         
-        .forgot-password a {
-            color: var(--primary-color);
+        .olvido-contrasena a {
+            color: var(--color-primario);
             text-decoration: none;
         }
         
-        .forgot-password a:hover {
+        .olvido-contrasena a:hover {
             text-decoration: underline;
         }
         
         @media (max-width: 480px) {
-            .login-container {
+            .contenedor-login {
                 max-width: 100%;
             }
             
-            .login-content {
+            .contenido-login {
                 padding: 20px;
             }
         }

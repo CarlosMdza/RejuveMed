@@ -3,7 +3,7 @@ let isPasswordVisible = false;
 
 function togglePassword() {
     const input = document.getElementById('password');
-    const eyeIcon = document.querySelector('.btn-toggle-password i');
+    const eyeIcon = document.querySelector('.boton-alternar-contrasena i');
 
     if (isPasswordVisible) {
         input.type = "password";

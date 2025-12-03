@@ -48,73 +48,73 @@
     <link rel="stylesheet" href="css/Perfil/verPerfil.css">
 </head>
 <body>
-    <div class="profile-container">
-        <div class="profile-header">
-            <h2 class="form-title">Mi Perfil</h2>
-            <span class="user-type-badge" style="--user-type-color: <?php echo $user_type === 'Paciente' ? '#4a6fa5' : '#ff7e5f'; ?>">
+    <div class="contenedor-perfil">
+        <div class="encabezado-perfil">
+            <h2 class="titulo-formulario">Mi Perfil</h2>
+            <span class="insignia-tipo-usuario" style="--user-type-color: <?php echo $user_type === 'Paciente' ? '#4a6fa5' : '#ff7e5f'; ?>">
                 <?php echo $user_type === 'Paciente' ? 'Paciente' : 'Personal'; ?>
             </span>
         </div>
         
-        <div class="profile-details">
-            <div class="detail-item">
-                <span class="detail-label">ID de Usuario</span>
-                <div class="detail-value">
+        <div class="detalles-perfil">
+            <div class="elemento-detalle">
+                <span class="etiqueta-detalle">ID de Usuario</span>
+                <div class="valor-detalle">
                     <?php echo htmlspecialchars($user_type === 'Paciente' ? $user_data['IDpaciente'] : $user_data['IDpersonal']); ?>
                 </div>
             </div>
             
-            <div class="detail-item">
-                <span class="detail-label">Nombre</span>
-                <div class="detail-value">
+            <div class="elemento-detalle">
+                <span class="etiqueta-detalle">Nombre</span>
+                <div class="valor-detalle">
                     <?php echo htmlspecialchars($user_data['nombre']); ?>
                 </div>
             </div>
             
-            <div class="detail-item password-container">
-                <span class="detail-label">Contraseña</span>
-                <div class="detail-value" 
+            <div class="elemento-detalle contenedor-contrasena">
+                <span class="etiqueta-detalle">Contraseña</span>
+                <div class="valor-detalle" 
                     id="password" 
                     data-pass="<?php echo htmlspecialchars($user_data['password']); ?>">
                     ********
-                    <button class="btn-toggle-password" onclick="togglePassword()">
+                    <button class="boton-alternar-contrasena" onclick="togglePassword()">
                         <i class="fas fa-eye"></i>
                     </button>
                 </div>
             </div>
 
             
-            <div class="detail-item">
-                <span class="detail-label">Teléfono</span>
-                <div class="detail-value">
+            <div class="elemento-detalle">
+                <span class="etiqueta-detalle">Teléfono</span>
+                <div class="valor-detalle">
                     <?php echo htmlspecialchars($user_data['telefono']); ?>
                 </div>
             </div>
             
-            <div class="detail-item">
-                <span class="detail-label">Edad</span>
-                <div class="detail-value">
+            <div class="elemento-detalle">
+                <span class="etiqueta-detalle">Edad</span>
+                <div class="valor-detalle">
                     <?php echo htmlspecialchars($user_data['edad']); ?>
                 </div>
             </div>
             
-            <div class="detail-item" style="grid-column: span 2">
-                <span class="detail-label">Detalles</span>
-                <div class="detail-value">
+            <div class="elemento-detalle" style="grid-column: span 2">
+                <span class="etiqueta-detalle">Detalles</span>
+                <div class="valor-detalle">
                     <?php echo htmlspecialchars($user_data['detalles']); ?>
                 </div>
             </div>
         </div>
         
-        <button class="btn-edit-password" onclick="window.location.href='editarPerfil.php'">
+        <button class="boton-editar-contrasena" onclick="window.location.href='editarPerfil.php'">
             <i class="fas fa-pencil"></i> Editar 
         </button>
         
-        <button class="btn-salir" onclick="window.location.href='logout.php'">
+        <button class="boton-salir" onclick="window.location.href='logout.php'">
             <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
         </button>
 
-        <button class="btn-volver" onclick="window.location.href='<?php echo $return_url; ?>'">
+        <button class="boton-volver" onclick="window.location.href='<?php echo $return_url; ?>'">
             <i class="fas fa-arrow-left"></i> Volver
         </button>
     </div>

@@ -3,11 +3,11 @@
 
     include("../connection.php");
 
-    // Check if the ID is provided in the URL
+    //revisar si el id viene en el url
     if (isset($_GET['id']) && is_numeric($_GET['id'])) {
         $id = $_GET['id'];
 
-        // Delete the treatment record from the database
+        //eliminar el registro de tratamiento de la base de datos
         $query = "DELETE FROM Tratamientos WHERE IDtratamiento = $id";
         $result = mysqli_query($con, $query);
 

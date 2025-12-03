@@ -3,7 +3,7 @@ session_start();
 include("../connection.php");
 include("../functions.php");
 
-// Verificación de usuario
+//verificación de usuario
 $user_data = check_login($con);
 if ($_SESSION['user_type'] !== 'Paciente') {
     header("Location: ../login.php");
@@ -13,7 +13,7 @@ if ($_SESSION['user_type'] !== 'Paciente') {
 $id_paciente = $user_data['IDpaciente'];
 $fecha_actual = date('Y-m-d H:i:s');
 
-// Obtener datos del paciente (nombre y edad)
+//obtener datos del paciente (nombre y edad)
 $paciente_query = "SELECT nombre, edad FROM Pacientes WHERE IDpaciente = ?";
 $paciente_stmt = $con->prepare($paciente_query);
 $paciente_stmt->bind_param("i", $id_paciente);
@@ -21,7 +21,7 @@ $paciente_stmt->execute();
 $paciente_result = $paciente_stmt->get_result();
 $paciente_data = $paciente_result->fetch_assoc();
 
-// Obtener historial médico del paciente
+//obtener historial médico del paciente
 $historial_query = "SELECT * FROM `Historial Medico` WHERE idpaciente = ?";
 $historial_stmt = $con->prepare($historial_query);
 $historial_stmt->bind_param("i", $id_paciente);
@@ -29,30 +29,30 @@ $historial_stmt->execute();
 $historial_result = $historial_stmt->get_result();
 $historial_data = $historial_result->fetch_assoc();
 
-// Procesar actualización del historial
+//procesar actualización del historial
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['actualizar_historial'])) {
     $nuevos_detalles = $_POST['detalles'];
     
     if ($historial_data) {
-        // Actualizar historial existente
+        //actualizar historial existente
         $update_query = "UPDATE `Historial Medico` SET detalles = ? WHERE idpaciente = ?";
         $update_stmt = $con->prepare($update_query);
         $update_stmt->bind_param("si", $nuevos_detalles, $id_paciente);
         $update_stmt->execute();
     } else {
-        // Crear nuevo registro de historial
+        //crear nuevo registro de historial
         $insert_query = "INSERT INTO `Historial Medico` (idpaciente, detalles) VALUES (?, ?)";
         $insert_stmt = $con->prepare($insert_query);
         $insert_stmt->bind_param("is", $id_paciente, $nuevos_detalles);
         $insert_stmt->execute();
     }
     
-    // Recargar los datos actualizados
+    //recargar los datos actualizados
     header("Location: ".$_SERVER['PHP_SELF']);
     exit();
 }
 
-// Consulta de procedimientos realizados (modificada)
+//consulta de procedimientos realizados (modificada)
 $query = "SELECT c.IDcita, c.fecha, t.nombre as tratamiento
           FROM Citas c
           JOIN Tratamientos t ON c.idtratamiento = t.IDtratamiento
@@ -76,20 +76,20 @@ $result = $stmt->get_result();
   <link rel="stylesheet" href="../css/Paciente/verCitas.css">
 </head>
 <body>
-    <div class="header">
-        <div class="container">
+    <div class="encabezado">
+        <div class="contenedor">
             <h1><i class="fas fa-file-medical"></i> Historial Médico</h1>
             <p>Registro completo de tus procedimientos y detalles médicos</p>
         </div>
     </div>
 
-    <div class="container">
+    <div class="contenedor">
         <button onclick="window.location.href='catalogoTratamientos.php'" class="back-button glass-card">
             <i class="fas fa-arrow-left"></i> Volver al Panel
         </button>
 
         <div class="historial-container glass-card">
-            <!-- Sección de Información del Paciente -->
+            <!--sección de Información del Paciente -->
             <div class="historial-section">
                 <h2 class="section-title">
                     <i class="fas fa-user"></i> Información del Paciente
@@ -102,7 +102,7 @@ $result = $stmt->get_result();
 
             <!-- Sección de Edición del Historial Médico -->
             <div class="historial-section">
-                <h2 class="section-title">
+                <h2 class="titulo-seccion">
                     <i class="fas fa-edit"></i> Mis Datos Médicos
                 </h2>
                 
@@ -110,31 +110,31 @@ $result = $stmt->get_result();
                     <div class="editable-text glass-card">
                         <?php echo !empty($historial_data['detalles']) ? nl2br(htmlspecialchars($historial_data['detalles'])) : 'No hay información médica registrada.'; ?>
                     </div>
-                    <button id="editButton" class="btn btn-warning">
+                    <button id="editButton" class="boton btn-warning">
                         <i class="fas fa-edit"></i> Editar Historial
                     </button>
                 </div>
                 
                 <form id="editMode" method="POST" class="historial-form edit-mode">
-                    <div class="form-group">
+                    <div class="grupo-formulario">
                         <label for="detalles">Detalles de mi historial médico:</label>
-                        <textarea id="detalles" name="detalles" class="form-control glass-card" 
+                        <textarea id="detalles" name="detalles" class="control-formulario glass-card" 
                                   placeholder="Describe cualquier condición médica, alergias, medicamentos, etc."><?php 
                                   echo htmlspecialchars($historial_data['detalles'] ?? ''); ?></textarea>
                     </div>
                     
-                    <button type="submit" name="actualizar_historial" class="btn btn-success">
+                    <button type="submit" name="actualizar_historial" class="boton btn-success">
                         <i class="fas fa-save"></i> Guardar Cambios
                     </button>
-                    <button type="button" id="cancelEdit" class="btn btn-primary">
+                    <button type="button" id="cancelEdit" class="boton boton-primario">
                         <i class="fas fa-times"></i> Cancelar
                     </button>
                 </form>
             </div>
 
-            <!-- Sección de Procedimientos Realizados -->
+            <!--sección de Procedimientos Realizados -->
             <div class="historial-section">
-                <h2 class="section-title">
+                <h2 class="titulo-seccion">
                     <i class="fas fa-procedures"></i> Procedimientos Realizados
                 </h2>
                 

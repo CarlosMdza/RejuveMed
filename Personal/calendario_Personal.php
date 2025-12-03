@@ -37,11 +37,11 @@ $events_json = json_encode($events);
     <link rel="stylesheet" href="../css/General/calendario.css">
 </head>
 <body>
-    <div class="container">
+    <div class="contenedor">
         <h1 class="page-title">Calendario de Citas</h1>
         <!-- Navigation Buttons -->
-        <div class="nav-buttons">
-            <button class="nav-button" onclick="window.location.href='pacienteAgendarCita_Personal.php'">
+        <div class="botones-navegacion">
+            <button class="boton-navegacion" onclick="window.location.href='pacienteAgendarCita_Personal.php'">
                 <i class="fas fa-book"></i> Agendar cita
             </button>
             

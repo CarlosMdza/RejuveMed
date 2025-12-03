@@ -42,36 +42,36 @@
     <title>Tratamientos</title>
 </head>
 <body>
-    <div class="header-container">
+    <div class="contenedor-encabezado">
         <div class="container">
             <h1 class="text-center mb-0">Hola, <?php echo htmlspecialchars($user_data['nombre']); ?></h1>
-            <button class="profile-button" onclick="window.location.href='../verPerfil.php'">
+            <button class="boton-perfil" onclick="window.location.href='../verPerfil.php'">
                 <i class="fas fa-user-circle"></i> Mi Perfil
             </button>
         </div>
     </div>
 
     <!-- Botones principales -->
-    <div class="buttons-container">
-        <button class="main-button" onclick="location.href='pacienteAgendarCita_Personal.php'">
+    <div class="contenedor-botones">
+        <button class="boton-principal" onclick="location.href='pacienteAgendarCita_Personal.php'">
             <i class="fas fa-calendar-plus"></i> Agendar una cita
         </button>
         
-        <button class="main-button" onclick="location.href='verCitasPacientes_Personal.php'">
+        <button class="boton-principal" onclick="location.href='verCitasPacientes_Personal.php'">
             <i class="fas fa-calendar-check"></i> Ver todas las citas
         </button>
 
-        <button class="main-button" onclick="location.href='tablaPacientes.php'">
+        <button class="boton-principal" onclick="location.href='tablaPacientes.php'">
             <i class="fas fa-users"></i> Ver Pacientes
         </button>
 
-        <button class="main-button" onclick="location.href='calendario_Personal.php'">
+        <button class="boton-principal" onclick="location.href='calendario_Personal.php'">
             <i class="fas fa-calendar"></i> Calendario
         </button>
         
          <!-- Botón de Citas de Hoy con badge -->
          <div class="citas-btn-container">
-            <button class="main-button" id="verCitasHoyBtn">
+            <button class="boton-principal" id="verCitasHoyBtn">
                 <i class="fas fa-calendar-day"></i> Citas de hoy
             </button>
             <?php if(count($citas_hoy) > 0): ?>
@@ -81,10 +81,10 @@
     </div>
 
     <!-- Tratamientos con imágenes -->
-    <div class="treatments">
+    <div class="tratamientos">
         <?php
             while ($row = mysqli_fetch_assoc($result)) {
-                echo "<div class='treatment'>";
+                echo "<div class='tratamiento'>";
                 echo "<h3>" . htmlspecialchars($row['nombre']) . "</h3>";
                 echo "<img src='" . htmlspecialchars($row['imagenURL']) . "' alt='" . htmlspecialchars($row['nombre']) . "'>";
                 echo "<form action='detalleTratamiento.php' method='GET'>";
@@ -97,10 +97,10 @@
     </div>
     <!-- Overlay de citas de hoy -->
     <div class="citas-overlay" id="citasOverlay">
-        <div class="citas-container">
-            <div class="citas-header">
+        <div class="citas-contenedor">
+            <div class="citas-encabezado">
                 <h2>Citas programadas para hoy (<?php echo date('d/m/Y'); ?>)</h2>
-                <button class="close-btn" id="closeCitasOverlay">&times;</button>
+                <button class="boton-cerrar" id="closeCitasOverlay">&times;</button>
             </div>
             <?php if(count($citas_hoy) > 0): ?>
                 <?php foreach($citas_hoy as $cita): ?>
@@ -117,7 +117,7 @@
                     </div>
                 <?php endforeach; ?>
             <?php else: ?>
-                <div class="no-citas">
+                <div class="sin-citas">
                     <i class="fas fa-calendar-check fa-3x" style="color: #ccc; margin-bottom: 15px;"></i>
                     <p>No hay citas programadas para hoy</p>
                 </div>

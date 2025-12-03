@@ -1,4 +1,4 @@
-.container {
+.contenedor {
             max-width: 600px;
             margin: 50px auto;
             text-align: center;
@@ -8,23 +8,23 @@
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
 
-        .container img {
+        .contenedor img {
             width: 100%;
             height: auto;
             border-radius: 8px;
         }
 
-        .container h1 {
+        .contenedor h1 {
             font-size: 24px;
             margin: 20px 0;
         }
 
-        .container p {
+        .contenedor p {
             font-size: 18px;
             margin: 10px 0;
         }
 
-        .container .btn {
+        .contenedor .boton {
             background-color: #007bff;
             color: white;
             border: none;
@@ -34,6 +34,6 @@
             text-decoration: none;
         }
 
-        .container .btn:hover {
+        .contenedor .boton:hover {
             background-color: #0056b3;
         }

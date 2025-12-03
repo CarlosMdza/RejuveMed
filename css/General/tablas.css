@@ -1,5 +1,5 @@
 /* =========================================================
-   📁 TABLAS-GLOBAL.CSS  (compartido por todas las tablas)
+TABLAS-GLOBAL.CSS  (compartido por todas las tablas)
 ========================================================= */
 
 /* VARIABLES BASE */
@@ -20,8 +20,8 @@ body {
     padding-bottom: 20px;
 }
 
-/* HEADER */
-.header-container {
+/* ENCABEZADO */
+.contenedor-encabezado {
     background-color: var(--color-primario);
     color: white;
     padding: 15px 0;
@@ -29,8 +29,8 @@ body {
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-/* NAV BUTTONS */
-.nav-buttons {
+/* BOTONES DE NAVEGACION */
+.botones-navegacion {
     display: flex;
     gap: 10px;
     justify-content: center;
@@ -38,7 +38,7 @@ body {
     flex-wrap: wrap;
 }
 
-.nav-button {
+.boton-navegacion {
     background-color: var(--color-primario);
     color: white;
     border: none;
@@ -48,13 +48,13 @@ body {
     transition: all 0.3s;
 }
 
-.nav-button:hover {
+.boton-navegacion:hover {
     background-color: rgba(0,0,0,0.2);
     transform: translateY(-2px);
 }
 
-/* PROFILE BUTTON */
-.profile-button {
+/* BOTON DE PERFIL */
+.boton-perfil {
     background-color: white;
     color: var(--color-primario);
     border: none;
@@ -68,13 +68,13 @@ body {
     right: 15px;
 }
 
-.profile-button:hover {
+.boton-perfil:hover {
     background-color: #f0f0f0;
     transform: translateY(-2px);
 }
 
-/* CARD */
-.card {
+/* TARJETA */
+.tarjeta {
     border: none;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
@@ -82,53 +82,53 @@ body {
     max-width: 95%;
 }
 
-.card-header {
+.encabezado-tarjeta {
     background-color: var(--color-primario);
     color: white;
     padding: 12px 15px;
     border-bottom: none;
 }
 
-.card-header h2 {
+.encabezado-tarjeta h2 {
     font-size: 1.1rem;
     margin: 0;
     text-align: center;
 }
 
-/* TABLE */
-.table {
+/* TABLA */
+.tabla {
     font-size: 0.9rem;
     margin-bottom: 0;
 }
 
-.table thead {
+.tabla thead {
     background-color: var(--color-primario);
     color: white;
 }
 
-.table th {
+.tabla th {
     padding: 8px 6px;
     font-weight: 500;
     font-size: 0.85rem;
     text-align: center;
 }
 
-.table td {
+.tabla td {
     padding: 8px 6px;
     vertical-align: middle;
     text-align: center;
 }
 
-.table tr:nth-child(even) {
+.tabla tr:nth-child(even) {
     background-color: rgba(0,0,0,0.02);
 }
 
-.table tr:hover {
+.tabla tr:hover {
     background-color: rgba(0,0,0,0.05);
 }
 
-/* ACTION LINKS */
-.action-link {
+/* ENLACES DE ACCION */
+.enlace-accion {
     font-size: 0.8rem;
     padding: 3px 6px;
     margin: 0 2px;
@@ -136,21 +136,21 @@ body {
     text-decoration: none;
 }
 
-.action-link.delete {
+.enlace-accion.delete {
     color: var(--color-error);
 }
 
-.action-link:hover {
+.enlace-accion:hover {
     text-decoration: underline;
 }
 
-/* ADD BUTTON */
-.add-button {
+/* BOTON AGREGAR */
+.boton-agregar {
     text-align: center;
     margin: 20px 0;
 }
 
-.add-button button {
+.boton-agregar button {
     background-color: var(--color-exito);
     color: white;
     border: none;
@@ -160,13 +160,13 @@ body {
     transition: all 0.3s;
 }
 
-.add-button button:hover {
+.boton-agregar button:hover {
     background-color: #218838;
     transform: translateY(-2px);
 }
 
 /* CELDA LARGA */
-.details-cell {
+.celda-detalles {
     max-width: 200px;
     white-space: nowrap;
     overflow: hidden;
@@ -175,31 +175,31 @@ body {
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
-    .table {
+    .tabla {
         font-size: 0.8rem;
     }
 
-    .table th, .table td {
+    .tabla th, .tabla td {
         padding: 6px 4px;
     }
 
-    .nav-button, .add-button button {
+    .boton-navegacion, .boton-agregar button {
         padding: 6px 12px;
         font-size: 0.8rem;
     }
 
-    .details-cell {
+    .celda-detalles {
         max-width: 100px;
     }
 }
 
 @media (max-width: 576px) {
-    .card {
+    .tarjeta {
         max-width: 100%;
         border-radius: 0;
     }
 
-    .profile-button {
+    .boton-perfil {
         position: relative;
         top: auto;
         right: auto;

@@ -70,50 +70,50 @@
     <link rel="stylesheet" href="css/Perfil/editarPerfil.css">
 </head>
 <body>
-    <div class="profile-container">
-        <div class="profile-header">
-            <h2 class="form-title">Editar Perfil</h2>
-            <span class="user-type-badge" style="--user-type-color: <?php echo $user_type === 'Paciente' ? '#4a6fa5' : '#ff7e5f'; ?>">
+    <div class="contenedor-perfil">
+        <div class="encabezado-perfil">
+            <h2 class="titulo-formulario">Editar Perfil</h2>
+            <span class="insignia-tipo-usuario" style="--user-type-color: <?php echo $user_type === 'Paciente' ? '#4a6fa5' : '#ff7e5f'; ?>">
                 <?php echo $user_type === 'Paciente' ? 'Paciente' : 'Personal'; ?>
             </span>
         </div>
 
-        <div class="detail-item">
-                    <span class="detail-label">Nombre</span>
-                    <div class="detail-value">
+        <div class="elemento-detalle">
+                    <span class="etiqueta-detalle">Nombre</span>
+                    <div class="valor-detalle">
                         <?php echo htmlspecialchars($user_data['nombre']); ?>
                     </div>
                 </div>
 
-                <div class="detail-item">
-                    <span class="detail-label">Edad</span>
-                    <div class="detail-value">
+                <div class="elemento-detalle">
+                    <span class="etiqueta-detalle">Edad</span>
+                    <div class="valor-detalle">
                         <?php echo htmlspecialchars($user_data['edad']); ?>
                     </div>
                 </div>
 
         <form method="POST" action="">
-            <div class="profile-details">
-                <div class="left-column">
-                <div class="detail-item password-container">
-                    <span class="detail-label">Contraseña</span>
-                    <div class="password-wrapper">
-                        <input type="password" class="detail-value" id="password" name="password" 
+            <div class="detalles-perfil">
+                <div class="columna-izquierda">
+                <div class="elemento-detalle contenedor-contrasena">
+                    <span class="etiqueta-detalle">Contraseña</span>
+                    <div class="envoltura-contrasena">
+                        <input type="password" class="valor-detalle" id="password" name="password" 
                             value="<?php echo htmlspecialchars($user_data['password']); ?>" 
                             pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$" 
                             title="La contraseña debe de contener por lo menos 8 caracteres, 1 número y 1 letra" 
                             required>
 
-                        <button type="button" class="btn-toggle-password" onclick="togglePassword()">
+                        <button type="button" class="boton-alternar-contrasena" onclick="togglePassword()">
                             <i class="fas fa-eye"></i>
                         </button>
                     </div>
                 </div>
 
 
-                    <div class="detail-item">
-                        <span class="detail-label">Teléfono</span>
-                        <input type="text" class="detail-value" id="telefono" name="telefono" 
+                    <div class="elemento-detalle">
+                        <span class="etiqueta-detalle">Teléfono</span>
+                        <input type="text" class="valor-detalle" id="telefono" name="telefono" 
                                value="<?php echo htmlspecialchars($user_data['telefono']); ?>" 
                                pattern="^\d{10}$" 
                                title="El teléfono debe contener exactamente 10 dígitos" 
@@ -121,21 +121,21 @@
                     </div>
                 </div>
 
-                <div class="right-column">
-                    <div class="detail-item">
-                        <span class="detail-label">Detalles</span>
-                        <textarea class="detail-value" id="detalles" name="detalles" rows="8" 
+                <div class="columna-derecha">
+                    <div class="elemento-detalle">
+                        <span class="etiqueta-detalle">Detalles</span>
+                        <textarea class="valor-detalle" id="detalles" name="detalles" rows="8" 
                                   placeholder="Ingrese detalles adicionales"><?php echo htmlspecialchars($user_data['detalles']); ?></textarea>
                     </div>
                 </div>
             </div>
             
-            <button type="submit" name="update_profile" class="btn-edit-password">
+            <button type="submit" name="update_profile" class="boton-editar-contrasena">
                 <i class="fas fa-save"></i> Confirmar cambios
             </button>
         </form>
         
-        <button class="btn-salir" onclick="window.location.href='verPerfil.php'">
+        <button class="boton-salir" onclick="window.location.href='verPerfil.php'">
             <i class="fas fa-cancel"></i> Cancelar
         </button>
     </div>

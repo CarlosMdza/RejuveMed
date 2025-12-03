@@ -6,25 +6,25 @@
     --color-primario: #1a37b5; 
 }
 
-.header-edicion {
+.encabezado-edicion {
     background-color: var(--color-primario);
 }
 
-.form-control:focus {
+.control-formulario:focus {
     border-color: var(--color-primario);
     outline: none;
     box-shadow: 0 0 0 3px rgba(26, 55, 181, 0.1);
 }
 
-.btn-primary {
+.boton-primario {
     background-color: var(--color-primario);
     color: white;
 }
 
-.btn-primary:hover {
+.boton-primario:hover {
     background-color: #142a8a;
 }
 
-.btn-link {
+.boton-enlace {
     color: var(--color-primario);
 }

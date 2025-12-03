@@ -13,7 +13,7 @@
             background-color: var(--color-secundario);
         }
         
-        .header-container {
+        .contenedor-encabezado {
             background-color: var(--color-primario);
             color: white;
             padding: 20px 0;
@@ -25,51 +25,51 @@
             font-weight: 600;
         }
         
-        .action-link {
+        .enlace-accion {
             color: var(--color-primario);
             text-decoration: none;
             transition: color 0.3s;
         }
         
-        .action-link:hover {
+        .enlace-accion:hover {
             color: #0d6efd;
             text-decoration: underline;
         }
         
-        .btn-restore {
+        .boton-restaurar {
             color: var(--color-exito);
             border-color: var(--color-exito);
         }
         
-        .btn-restore:hover {
+        .boton-restaurar:hover {
             background-color: var(--color-exito);
             color: white;
         }
         
-        .historial-content {
+        .contenido-historial {
             padding: 15px;
             max-height: 400px;
             overflow-y: auto;
             white-space: pre-line;
         }
         
-        .pagination .page-item.active .page-link {
+        .paginacion .pagina-elemento.active .pagina-enlace {
             background-color: var(--color-primario);
             border-color: var(--color-primario);
         }
         
-        .pagination .page-link {
+        .paginacion .pagina-enlace {
             color: var(--color-primario);
         }
         
-        .search-box {
+        .caja-busqueda {
             margin-bottom: 20px;
         }
         
-        .actions-column {
+        .columna-acciones {
             white-space: nowrap;
         }
         
-        .table-responsive {
+        .tabla-responsiva {
             overflow-x: auto;
         }

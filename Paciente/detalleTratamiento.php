@@ -1,7 +1,7 @@
 <?php
     include("../connection.php");
 
-    // Verifica si se recibió el ID del tratamiento
+    //verificar si se recibió el ID del tratamiento
     if (isset($_GET['IDtratamiento']) && is_numeric($_GET['IDtratamiento'])) {
         $id = $_GET['IDtratamiento'];
 
@@ -28,13 +28,13 @@
     <link rel="stylesheet" href="../css/General/detalleTratamiento.css">
 </head>
 <body>
-    <div class="container">
+    <div class="contenedor">
         <h1><?php echo htmlspecialchars($treatment['nombre']); ?></h1>
         <img src="<?php echo htmlspecialchars($treatment['imagenURL']); ?>" alt="<?php echo htmlspecialchars($treatment['nombre']); ?>">
         <p><strong>Detalles:</strong> <?php echo htmlspecialchars($treatment['detalles']); ?></p>
         <p><strong>Precio:</strong> $<?php echo htmlspecialchars($treatment['precio']); ?></p>
         <p><strong>Duración:</strong> <?php echo htmlspecialchars($treatment['duracion']); ?> horas/s</p>
-        <a href="catalogoTratamientos.php" class="btn">Regresar</a>
+        <a href="catalogoTratamientos.php" class="boton">Regresar</a>
     </div>
 </body>
 </html>

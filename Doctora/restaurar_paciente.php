@@ -3,14 +3,14 @@ session_start();
 include("../connection.php");
 include("../functions.php");
 
-// Verificar permisos
+//verificar permisos
 $user_data = check_login($con);
 if($_SESSION['user_type'] !== 'Personal') {
     header("Location: ../unauthorized.php");
     exit();
 }
 
-// Verificar que se recibió el ID del paciente
+//verificar que se recibió el ID del paciente
 if(!isset($_GET['id']) || !is_numeric($_GET['id'])) {
     header("Location: HistorialArchivo.php?error=ID inválido");
     exit();
@@ -18,7 +18,7 @@ if(!isset($_GET['id']) || !is_numeric($_GET['id'])) {
 
 $id_paciente = (int)$_GET['id'];
 
-// Verificar que el historial existe en Archivo
+//verificar que el historial existe en Archivo
 $query = "SELECT * FROM Archivo WHERE IDpaciente = $id_paciente";
 $result = mysqli_query($con, $query);
 
@@ -27,17 +27,17 @@ if(mysqli_num_rows($result) == 0) {
     exit();
 }
 
-// Obtener los datos del historial archivado
+//obtener los datos del historial archivado
 $archivado = mysqli_fetch_assoc($result);
 
-// Depuración: Verificar los datos obtenidos
+//verificar los datos obtenidos
 error_log("Datos del archivo: " . print_r($archivado, true));
 
-// Iniciar transacción
+//iniciar transacción
 mysqli_begin_transaction($con);
 
 try {
-    // 1. Actualizar el historial médico en la tabla Pacientes
+    //actualizar el historial médico en la tabla Pacientes
     $query_update = "UPDATE Pacientes SET detalles = ? WHERE IDpaciente = ?";
     
     $stmt = mysqli_prepare($con, $query_update);
@@ -45,7 +45,7 @@ try {
         throw new Exception("Error al preparar la consulta: " . mysqli_error($con));
     }
     
-    // Asegurarse de que estamos usando el campo correcto del archivo
+    //asegurarse de que estamos usando el campo correcto del archivo
     $detalles = isset($archivado['detalles']) ? $archivado['detalles'] : '';
     
     $bind_result = mysqli_stmt_bind_param($stmt, "si", $detalles, $id_paciente);
@@ -58,7 +58,7 @@ try {
         throw new Exception("Error al ejecutar la consulta: " . mysqli_stmt_error($stmt));
     }
     
-    // Verificar cuántas filas fueron afectadas
+    //verificar cuántas filas fueron afectadas
     $affected_rows = mysqli_stmt_affected_rows($stmt);
     error_log("Filas afectadas en Pacientes: " . $affected_rows);
     
@@ -66,7 +66,7 @@ try {
         throw new Exception("No se encontró el paciente en la tabla Pacientes o los datos eran idénticos");
     }
     
-    // 2. Eliminar el registro de Archivo
+    //eliminar el registro de Archivo
     $query_delete = "DELETE FROM Archivo WHERE IDpaciente = $id_paciente";
     $delete_result = mysqli_query($con, $query_delete);
     
@@ -74,15 +74,15 @@ try {
         throw new Exception("Error al eliminar del archivo: " . mysqli_error($con));
     }
     
-    // Confirmar transacción
+    //confirmar transacción
     mysqli_commit($con);
     
-    // Redirigir con mensaje de éxito
+    //redirigir con mensaje de éxito
     header("Location: HistorialArchivo.php?success=Historial médico restaurado correctamente");
     exit();
     
 } catch (Exception $e) {
-    // Revertir transacción en caso de error
+    //revertir transacción en caso de error
     mysqli_rollback($con);
     error_log("Error en restaurar_paciente.php: " . $e->getMessage());
     header("Location: HistorialArchivo.php?error=" . urlencode($e->getMessage()));

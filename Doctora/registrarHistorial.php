@@ -3,7 +3,7 @@
 
     include("../connection.php");
 
-    // Check if IDpaciente is provided
+    //revisar si se tiene el id del paciente
     if (isset($_GET['id'])) {
         $id_paciente = $_GET['id'];
     } else {
@@ -12,12 +12,12 @@
     }
 
     if ($_SERVER['REQUEST_METHOD'] == "POST") {
-        // Get form data
+        // obtener datos del formulario
         $detalles = isset($_POST['detalles']) ? $_POST['detalles'] : '';
 
-        // Validate form data
+        //validar información del formulario
         if (!empty($detalles)) {
-            // Insert into the Historial Medico table
+            //insertar en Historial Médico
             $query = "INSERT INTO `Historial Medico` (IDpaciente, detalles) VALUES (?, ?)";
             $stmt = $con->prepare($query);
             $stmt->bind_param("is", $id_paciente, $detalles);
@@ -47,29 +47,29 @@
 </head>
 <body>
     <div class="contenedor-registro">
-        <div class="header-registro">
+        <div class="encabezado-registro">
             <h1 class="titulo-registro">
                 <i class="fas fa-notes-medical"></i> Registrar Historial Médico
             </h1>
         </div>
         
-        <div class="form-content">
+        <div class="contenido-formulario">
             <form method="post">
-            <div class="form-group">
+            <div class="grupo-formulario">
                 <label for="id_paciente">ID del Paciente</label>
-                <input type="text" class="form-control" id="id_paciente" name="id_paciente" value="<?= htmlspecialchars($id_paciente) ?>" readonly>
+                <input type="text" class="control-formulario" id="id_paciente" name="id_paciente" value="<?= htmlspecialchars($id_paciente) ?>" readonly>
             </div>
                 
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <label for="detalles">Detalles del Historial Médico</label>
                     <textarea class="textarea-control" id="detalles" name="detalles" rows="3" required></textarea>
                 </div>
                 
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="boton boton-primario">
                     <i class="fas fa-save"></i> Guardar Historial
                 </button>
                 
-                <a href="tablaPacientes.php" class="btn-link">
+                <a href="tablaPacientes.php" class="boton-enlace">
                     <i class="fas fa-arrow-left"></i> Volver a la lista de pacientes
                 </a>
             </form>

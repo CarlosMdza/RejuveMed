@@ -38,28 +38,28 @@ $events_json = json_encode($events);
     <link rel="stylesheet" href="../css/General/calendario.css">
 </head>
 <body>
-    <div class="container">
-        <h1 class="page-title">Calendario de Citas</h1>
+    <div class="contenedor">
+        <h1 class="titulo-pagina">Calendario de Citas</h1>
         
-        <div class="nav-buttons">
-            <button class="nav-button" onclick="window.location.href='tablaTratamientos.php'">
+        <div class="botones-navegacion">
+            <button class="boton-navegacion" onclick="window.location.href='tablaTratamientos.php'">
                 <i class="fas fa-pills"></i> Tratamientos
             </button>
-            <button class="nav-button" onclick="window.location.href='tablaPacientes.php'">
+            <button class="boton-navegacion" onclick="window.location.href='tablaPacientes.php'">
                 <i class="fas fa-user-injured"></i> Pacientes
             </button>
-            <button class="nav-button" onclick="window.location.href='tablaPersonal.php'">
+            <button class="boton-navegacion" onclick="window.location.href='tablaPersonal.php'">
                 <i class="fas fa-user-shield"></i> Personal
             </button>
-            <button class="nav-button" onclick="window.location.href='verCitasPacientes_Doctora.php'">
+            <button class="boton-navegacion" onclick="window.location.href='verCitasPacientes_Doctora.php'">
                 <i class="fas fa-calendar-alt"></i> Citas
             </button>
-            <button class="nav-button" onclick="window.location.href='HistorialArchivo.php'">
+            <button class="boton-navegacion" onclick="window.location.href='HistorialArchivo.php'">
                 <i class="fas fa-user-injured"></i> Archivo
             </button>
         </div>
 
-        <div id="calendar"></div>
+        <div id="calendario"></div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>

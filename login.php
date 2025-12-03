@@ -67,36 +67,36 @@
     <link rel="stylesheet" href="css/Style/login.css">
 </head>
 <body>
-    <div class="login-container">
-        <div class="login-header">
+    <div class="contenedor-login">
+        <div class="encabezado-login">
             <img src="IMG/imagenlogin.png" alt="Icono RejuveMed">
             <h1>Iniciar sesión</h1>
         </div>
         
-        <div class="login-content">
-            <div class="logo-container">
+        <div class="contenido-login">
+            <div class="contenedor-logo">
                 <img src="IMG/logoRejuvemed.png" alt="Logo RejuveMed">
             </div>
             
-            <h2 class="login-title">Ingresa tus datos</h2>
+            <h2 class="titulo-login">Ingresa tus datos</h2>
             
             <form method="post">
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <i class="fas fa-user"></i>
-                    <input type="text" name="username" class="form-input" placeholder="Usuario" required>
+                    <input type="text" name="username" class="entrada-formulario" placeholder="Usuario" required>
                 </div>
                 
-                <div class="form-group">
+                <div class="grupo-formulario">
                     <i class="fas fa-lock"></i>
-                    <input type="password" name="password" class="form-input" placeholder="Contraseña" required>
+                    <input type="password" name="password" class="entrada-formulario" placeholder="Contraseña" required>
                 </div>
                 
-                <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+                <button type="submit" class="boton boton-primario">Iniciar sesión</button>
             </form>
             
-            <button class="btn btn-secondary" onclick="window.location.href='signup.php'">Regístrate</button>
+            <button class="boton boton-secundario" onclick="window.location.href='signup.php'">Regístrate</button>
             
-            <div class="forgot-password">
+            <div class="olvido-contrasena">
                 <a href="#">¿Olvidaste tu contraseña?</a>
             </div>
         </div>
