@@ -3,11 +3,11 @@ session_start();
 require_once 'connection.php';
 require_once 'functions.php';
 
-// Verificar login (debes adaptar esta función para el doctor)
+//verificar login
 $doctor_data = check_login($con);
 $doctor_id = $_SESSION['user_id'];
 
-// Procesar búsqueda de pacientes
+//procesar búsqueda de pacientes
 $pacientes = [];
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['search'])) {
     $search_term = $_GET['search'];
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['search'])) {
     $stmt->close();
 }
 
-// Obtener datos de un paciente específico
+//obtener datos de un paciente específico
 $paciente_actual = null;
 if (isset($_GET['paciente_id'])) {
     $paciente_id = $_GET['paciente_id'];
@@ -34,7 +34,7 @@ if (isset($_GET['paciente_id'])) {
     $paciente_actual = $result->fetch_assoc();
     $stmt->close();
     
-    // Obtener citas del paciente
+    //obtener citas del paciente
     $query_citas = "SELECT c.fecha, t.nombre as tratamiento, c.estado 
                    FROM Citas c
                    JOIN Tratamientos t ON c.IDtratamiento = t.IDtratamiento
@@ -58,17 +58,17 @@ if (isset($_GET['paciente_id'])) {
 </head>
 
 <body>
-  <div class="sidebar">
-    <form action="" method="GET" class="search-bar">
+  <div class="barra-lateral">
+    <form action="" method="GET" class="barra-busqueda">
       <input type="search" name="search" pattern=".*\S.*" required 
              placeholder="Buscar paciente..." value="<?= htmlspecialchars($_GET['search'] ?? '') ?>">
-      <button class="search-btn" type="submit">
+      <button class="boton-busqueda" type="submit">
         <span>Buscar</span>
       </button>
     </form>
 
     <h2>Pacientes:</h2>
-    <ul class="patient-list">
+    <ul class="lista-pacientes">
       <?php if (!empty($pacientes)): ?>
         <?php foreach ($pacientes as $paciente): ?>
           <li class="<?= (isset($_GET['paciente_id']) && $_GET['paciente_id'] == $paciente['IDpaciente']) ? 'active' : '' ?>"
@@ -83,14 +83,14 @@ if (isset($_GET['paciente_id'])) {
     </ul>
   </div>
 
-  <!-- Contenido principal (Formulario de detalles del paciente) -->
-  <div class="main-content">
+  <!--contenido principal (Formulario de detalles del paciente) -->
+  <div class="contenido-principal">
     <?php if (isset($paciente_actual)): ?>
-      <div class="patient-information">
+      <div class="informacion-paciente">
         <h2>Información del Paciente</h2>
         
         <form>
-          <!-- Datos personales -->
+          <!--datos personales -->
           <div class="grupo-formulario">
             <label for="nombre">Nombre:</label>
             <input type="text" id="nombre" name="nombre" readonly
@@ -109,7 +109,7 @@ if (isset($_GET['paciente_id'])) {
                    value="<?= htmlspecialchars($paciente_actual['telefono'] ?? '') ?>">
           </div>
 
-          <!-- Detalles médicos -->
+          <!--Detalles médicos -->
           <h3>Detalles Médicos</h3>
           <div class="grupo-formulario">
             <textarea id="detalles" name="detalles" readonly rows="4"><?= 
@@ -117,9 +117,9 @@ if (isset($_GET['paciente_id'])) {
             ?></textarea>
           </div>
 
-          <!-- Citas -->
+          <!--Citas -->
           <h3>Citas Agendadas</h3>
-          <ul class="appointments-list">
+          <ul class="lista-citas">
             <?php if (!empty($citas)): ?>
               <?php foreach ($citas as $cita): ?>
                 <li>
@@ -133,9 +133,9 @@ if (isset($_GET['paciente_id'])) {
             <?php endif; ?>
           </ul>
 
-          <!-- Detalles de nueva cita -->
+          <!--detalles de nueva cita -->
           <h3>Nueva Cita</h3>
-          <div class="form-container">
+          <div class="contenedor-formulario">
             <div class="grupo-formulario">
               <label for="fecha">Fecha:</label>
               <input type="date" id="fecha" name="fecha">
@@ -161,14 +161,14 @@ if (isset($_GET['paciente_id'])) {
             </select>
           </div>
 
-          <div class="actions">
-            <button type="submit" class="btn btn-save">Agendar Cita</button>
-            <button type="button" class="btn btn-delete">Cancelar</button>
+          <div class="acciones">
+            <button type="submit" class="boton boton-guardar">Agendar Cita</button>
+            <button type="button" class="boton boton-eliminar">Cancelar</button>
           </div>
         </form>
       </div>
     <?php else: ?>
-      <div class="patient-information">
+      <div class="informacion-paciente">
         <h2>Seleccione un paciente</h2>
         <p>Busque y seleccione un paciente de la lista para ver su información médica y citas.</p>
       </div>

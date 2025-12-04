@@ -3,14 +3,14 @@ session_start();
 require_once '../connection.php';
 require_once '../functions.php';
 
-// Verificar login y permisos
+//verificar login y permisos
 $user_data = check_login($con);
 if ($_SESSION['user_type'] !== 'Personal') {
     header("Location: ../unauthorized.php");
     exit();
 }
 
-// Obtener datos de la cita a editar
+//obtener datos de la cita a editar
 $cita = [];
 $paciente = [];
 $tratamientos = [];
@@ -36,12 +36,12 @@ if (isset($_GET['id'])) {
     }
 }
 
-// Obtener lista de tratamientos para el select
+//obtener lista de tratamientos para el select
 $query = "SELECT IDtratamiento, nombre, duracion FROM Tratamientos ORDER BY nombre";
 $result = $con->query($query);
 $tratamientos = $result->fetch_all(MYSQLI_ASSOC);
 
-// Obtener pacientes para autocomplete
+//obtener pacientes para autocomplete
 $pacientes_query = "SELECT IDpaciente, nombre FROM Pacientes";
 $pacientes_result = $con->query($pacientes_query);
 $pacientes = [];
@@ -52,7 +52,7 @@ while ($row = $pacientes_result->fetch_assoc()) {
     ];
 }
 
-// Obtener horarios ocupados si se solicita via AJAX
+//obtener horarios ocupados si se solicita via AJAX
 if (isset($_GET['get_occupied_hours'])) {
     $fecha = $_GET['fecha'];
     $occupiedHours = [];
@@ -78,7 +78,7 @@ if (isset($_GET['get_occupied_hours'])) {
     exit;
 }
 
-// Procesar actualización de cita
+//procesar actualización de cita
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
     $cita_id = $_POST['cita_id'];
     $fecha = $_POST['fecha'];
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
     $tratamiento_id = $_POST['tratamiento'];
     $IDpaciente = $_POST['IDpaciente'];
 
-    // Obtener la duración del tratamiento seleccionado
+    //obtener la duración del tratamiento seleccionado
     $query = "SELECT duracion FROM Tratamientos WHERE IDtratamiento = ?";
     $stmt = $con->prepare($query);
     $stmt->bind_param("i", $tratamiento_id);
@@ -96,17 +96,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
     $stmt->fetch();
     $stmt->close();
 
-    // Combine date and time into a single datetime value
+    //combinar fecha y hora en un solo valor datetime
     $horaCompleta = $hora . ':00';
     $datetime = $fecha . ' ' . $horaCompleta;
 
-    // Definir horario laboral
+    //definir horario laboral
     $horaMin = '10:00:00';
     $horaMax = '18:00:00';
     
-    // Validar tiempo mínimo de anticipación (1 día completo)
+    //validar tiempo mínimo de anticipación (1 día completo)
     $now = new DateTime('now');
-    $now->setTime(0, 0, 0); // Considerar el día completo
+    $now->setTime(0, 0, 0); //considerar el día completo
     
     $datetimeLocal = new DateTime($datetime);
     $diferencia = $now->diff($datetimeLocal);
@@ -114,28 +114,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
     if ($diferencia->days < 1 || $datetimeLocal <= $now) {
         $mensaje = "Debes agendar con al menos 1 día completo de anticipación.";
     }
-    // Validar horario laboral
+    //validar horario laboral
     elseif ($horaCompleta < $horaMin || $horaCompleta > $horaMax) {
         $mensaje = "La hora debe estar entre las 10:00 AM y 6:00 PM.";
     } else {
-        // Calcular fecha de fin
+        //calcular fecha de fin
         $datetimeFinLocal = clone $datetimeLocal;
         $datetimeFinLocal->modify("+$duracion hours");
         
-        // Validar que no pase de las 18:00 horas
+        //validar que no pase de las 18:00 horas
         $horaFin = $datetimeFinLocal->format('H:i:s');
         if ($horaFin > $horaMax) {
             $mensaje = "El tratamiento no puede terminar después de las 18:00. Por favor, elija una hora más temprana o un tratamiento más corto.";
         }
-        // Validar citas después de 17:00 (incluyendo las 17:00 exactas)
+        //validar citas después de 17:00 (incluyendo las 17:00 exactas)
         elseif ($datetimeLocal->format('H:i:s') >= '17:00:00' && $duracion > 1) {
             $mensaje = "Solo se permiten citas de 1 hora después de las 17:00.";
         } else {
-            // Formatear para consulta SQL
+            //formatear para consulta SQL
             $fechaBD = $datetimeLocal->format('Y-m-d H:i:s');
             $fechaFinBD = $datetimeFinLocal->format('Y-m-d H:i:s');
 
-            // Check for overlapping appointments
+            //validar citas superpuestas
             $query = "SELECT * FROM Citas WHERE 
                 (fecha < ? AND fechaFin > ?) AND IDcita != ? AND estado != 'Cancelada'";
             $stmt = $con->prepare($query);
@@ -147,7 +147,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
             if ($overlapping->num_rows > 0) {
                 $mensaje = "Ya existe una cita en ese horario. Por favor, elija otro horario.";
             } else {
-                // Update the cita in the database
+                //actualizar la cita en la base de datos
                 $query = "UPDATE Citas SET fecha = ?, fechaFin = ?, estado = ?, IDtratamiento = ?, IDpaciente = ? WHERE IDcita = ?";
                 $stmt = $con->prepare($query);
                 $stmt->bind_param("sssiii", $fechaBD, $fechaFinBD, $estado, $tratamiento_id, $IDpaciente, $cita_id);
@@ -178,38 +178,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
-    <div class="container">
+    <div class="contenedor">
         <h1><i class="fas fa-calendar-edit"></i> Editar Cita</h1>
         
         <?php if (!empty($mensaje)): ?>
-            <div class="alert alert-<?= strpos($mensaje, 'Error') !== false ? 'danger' : 'success' ?>">
+            <div class="alerta alerta-<?= strpos($mensaje, 'Error') !== false ? 'peligro' : 'exito' ?>">
                 <i class="fas <?= strpos($mensaje, 'Error') !== false ? 'fa-exclamation-circle' : 'fa-check-circle' ?>"></i>
                 <?= htmlspecialchars($mensaje) ?>
             </div>
         <?php endif; ?>
         
         <?php if (empty($cita)): ?>
-            <div class="alert alert-danger">
+            <div class="alerta alerta-peligro">
                 <i class="fas fa-exclamation-circle"></i>
                 Cita no encontrada
             </div>
         <?php else: ?>
             <div class="tarjeta-paciente">
                 <h2><i class="fas fa-user-injured"></i> Información del Paciente</h2>
-                <div class="patient-info">
-                    <div class="info-item">
-                        <span class="info-label">Nombre completo</span>
-                        <span class="info-value"><?= htmlspecialchars($cita['paciente_nombre']) ?></span>
+                <div class="info-paciente">
+                    <div class="elemento-info">
+                        <span class="etiqueta-info">Nombre completo</span>
+                        <span class="valor-info"><?= htmlspecialchars($cita['paciente_nombre']) ?></span>
                     </div>
                     
-                    <div class="info-item">
-                        <span class="info-label">Tratamiento actual</span>
-                        <span class="info-value"><?= htmlspecialchars($cita['tratamiento_nombre']) ?></span>
+                    <div class="elemento-info">
+                        <span class="etiqueta-info">Tratamiento actual</span>
+                        <span class="valor-info"><?= htmlspecialchars($cita['tratamiento_nombre']) ?></span>
                     </div>
                     
-                    <div class="info-item">
-                        <span class="info-label">Estado de la cita</span>
-                        <span class="status-badge status-<?= strtolower($cita['estado']) ?>">
+                    <div class="elemento-info">
+                        <span class="etiqueta-info">Estado de la cita</span>
+                        <span class="insignia-estado estado-<?= strtolower($cita['estado']) ?>">
                             <i class="fas <?= 
                                 $cita['estado'] == 'Pendiente' ? 'fa-clock' : 
                                 ($cita['estado'] == 'Cancelada' ? 'fa-times-circle' : 'fa-check-circle') 
@@ -220,7 +220,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                 </div>
             </div>
             
-            <div class="form-container">
+            <div class="contenedor-formulario">
                 <form method="POST" id="citaForm">
                     <input type="hidden" name="cita_id" value="<?= $cita['IDcita'] ?>">
                     
@@ -231,7 +231,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                         <input type="hidden" id="IDpaciente" name="IDpaciente" value="<?= $cita['IDpaciente'] ?>">
                     </div>
                     
-                    <div class="form-grid">
+                    <div class="grid-formulario">
                         <div class="grupo-formulario">
                             <label for="fecha"><i class="far fa-calendar-alt"></i> Fecha*</label>
                             <input type="date" id="fecha" name="fecha" required 
@@ -299,7 +299,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_cita'])) {
                         </div>
                     </div>
                     
-                    <div class="button-group">
+                    <div class="grupo-botones">
                         <a href="verCitasPacientes_Personal.php" class="boton boton-secundario">
                             <i class="fas fa-arrow-left"></i> Cancelar
                         </a>

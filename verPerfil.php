@@ -3,15 +3,15 @@
 
     include("connection.php");
 
-    // Ensure the user is logged in
+    //verificar que el usuario inició sesión
     if (!isset($_SESSION['user_id']) || !isset($_SESSION['user_type'])) {
         die("Acceso denegado. Por favor, inicie sesión.");
     }
 
-    $user_id = $_SESSION['user_id']; // Get the current user's ID
-    $user_type = $_SESSION['user_type']; // Get the current user's type
+    $user_id = $_SESSION['user_id']; //obtener el ID del usuario actual
+    $user_type = $_SESSION['user_type']; //obtener el tipo de usuario actual
 
-    // Determine the return URL based on user type and ID
+    //determinar la URL de retorno basada en su tipo e ID
     $return_url = '';
     if ($user_type === 'Paciente') {
         $return_url = './Paciente/catalogoTratamientos.php';

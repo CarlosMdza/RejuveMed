@@ -1,15 +1,15 @@
-        .left-column {
+        .columna-izquierda {
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
 
-        .right-column {
+        .columna-derecha {
             display: flex;
             flex-direction: column;
         }
 
-        .detail-value {
+        .valor-detalle {
             width: 100%;
             padding: 10px;
             font-size: 15px;

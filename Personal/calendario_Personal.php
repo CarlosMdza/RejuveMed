@@ -2,7 +2,7 @@
 session_start();
 include("../connection.php");
 
-// Fetch data from the Citas table
+//obtener información de la tabla Citas
 $query = "SELECT c.IDcita, c.fecha, c.fechaFin, c.estado, c.IDpaciente, t.nombre as tratamiento, p.nombre as paciente 
           FROM Citas c
           JOIN Tratamientos t ON c.IDtratamiento = t.IDtratamiento
@@ -22,7 +22,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     ];
 }
 
-// Convert events to JSON format
+//pasar eventos a formato json
 $events_json = json_encode($events);
 ?>
 
@@ -38,8 +38,8 @@ $events_json = json_encode($events);
 </head>
 <body>
     <div class="contenedor">
-        <h1 class="page-title">Calendario de Citas</h1>
-        <!-- Navigation Buttons -->
+        <h1 class="titulo-pagina">Calendario de Citas</h1>
+        <!--botones-->
         <div class="botones-navegacion">
             <button class="boton-navegacion" onclick="window.location.href='pacienteAgendarCita_Personal.php'">
                 <i class="fas fa-book"></i> Agendar cita
@@ -47,7 +47,7 @@ $events_json = json_encode($events);
             
         </div>
 
-        <!-- Calendar -->
+        <!--calendario-->
         <div id="calendar"></div>
     </div>
 

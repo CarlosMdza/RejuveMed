@@ -145,7 +145,7 @@ body {
 
 }
 
-.button-añadir:hover {
+.buton-añadir:hover {
     background-color: var(--color-button-hover);
 }
 
@@ -170,7 +170,7 @@ body {
 }
 
 
-.button-añadir-login:hover {
+.buton-añadir-login:hover {
     background-color: var(--color-button-hover);
 }
 
@@ -201,7 +201,7 @@ body {
     color: #000;
 }
 
-.btn-salir {
+.boton-salir {
     margin-top: 20px;
     background-color: var(--color-blue);
     color: var(--color-white);

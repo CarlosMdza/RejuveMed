@@ -6,12 +6,12 @@
     include("functions.php");
 
     if ($_SERVER['REQUEST_METHOD'] == "POST") {
-        // Something was posted
+        //se usó post
         $username = $_POST['username'];
         $password = $_POST['password'];
 
         if (!empty($username) && !empty($password) && !is_numeric($username)) {
-            // Check in Pacientes table
+            //revisar en tabla Pacientes
             $query = "SELECT * FROM Pacientes WHERE nombre = '$username' LIMIT 1";
             $result = mysqli_query($con, $query);
 
@@ -26,7 +26,7 @@
                 }
             }
 
-            // Check in Personal table
+            //revisar en tabla Personal
             $query = "SELECT * FROM Personal WHERE nombre = '$username' LIMIT 1";
             $result = mysqli_query($con, $query);
 
@@ -35,9 +35,9 @@
 
                 if ($user_data['password'] === $password) {
                     $_SESSION['user_id'] = $user_data['IDpersonal'];
-                    $_SESSION['user_type'] = 'Personal'; // Store user type
+                    $_SESSION['user_type'] = 'Personal'; //guardar tipo de usuario
 
-                    // Redirect based on the "nombre" value
+                    //redireccionar según el valor de "nombre"
                     if ($user_data['nombre'] === "Doctora") {
                         echo "<script>alert('Login exitoso como Doctora'); window.location.href='Doctora/tablaPersonal.php';</script>";
                     } else {
@@ -47,10 +47,10 @@
                 }
             }
 
-            // Show error message for incorrect username or password
+            //mensaje de error por datos incorrectos
             echo "<script>alert('Usuario o contraseña incorrectos');</script>";
         } else {
-            // Show error message for invalid input
+            //mensaje de error por entrada no válida
             echo "<script>alert('Introducir información válida');</script>";
         }
     }
@@ -91,7 +91,7 @@
                     <input type="password" name="password" class="entrada-formulario" placeholder="Contraseña" required>
                 </div>
                 
-                <button type="submit" class="boton boton-primario">Iniciar sesión</button>
+                <button type="submit" class="boton boton-secundario">Iniciar sesión</button>
             </form>
             
             <button class="boton boton-secundario" onclick="window.location.href='signup.php'">Regístrate</button>

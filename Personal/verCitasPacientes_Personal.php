@@ -23,7 +23,7 @@ function showSweetAlert($icon, $title, $text, $redirect = null) {
   </script>";
 }
 
-// Manejar solicitud AJAX para horarios ocupados
+//manejar solicitud AJAX para horarios ocupados
 if (isset($_GET['get_occupied_hours'])) {
     $fecha = $_GET['fecha'];
     $occupiedHours = [];
@@ -55,7 +55,7 @@ if (isset($_GET['get_occupied_hours'])) {
     }
 }
 
-// Procesar búsqueda de pacientes
+//procesar búsqueda de pacientes
 $pacientes = [];
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['search'])) {
     $search_term = $_GET['search'];
@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['search'])) {
     $stmt->close();
 }
 
-// Obtener datos de un paciente específico
+//obtener datos de un paciente específico
 $paciente_actual = null;
 $historial_medico = null;
 $citas = [];
@@ -84,7 +84,7 @@ if (isset($_GET['success']) && $_GET['success'] == 1) {
 if (isset($_GET['paciente_id'])) {
     $paciente_id = $_GET['paciente_id'];
 
-    // Query para obtener detalles del paciente
+    //query para obtener detalles del paciente
     $query = "SELECT * FROM Pacientes WHERE IDpaciente = ?";
     $stmt = $con->prepare($query);
     $stmt->bind_param("i", $paciente_id);
@@ -93,7 +93,7 @@ if (isset($_GET['paciente_id'])) {
     $paciente_actual = $result->fetch_assoc();
     $stmt->close();
 
-    // Obtener citas del paciente
+    //obtener citas del paciente
     $query_citas = "SELECT c.IDcita, c.fecha, t.nombre as tratamiento, c.estado, 
                 TIMESTAMPDIFF(HOUR, c.fecha, c.fechaFin) as duracion_real 
                 FROM Citas c
@@ -107,7 +107,7 @@ if (isset($_GET['paciente_id'])) {
     $stmt->close();
 }
 
-// Procesar agendamiento de nueva cita
+//procesar agendamiento de nueva cita
 if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
     $fecha = $_POST['fecha'];
     $hora = $_POST['hora'];
@@ -116,37 +116,37 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
     $paciente_id = $_POST['paciente_id'];
     $estado = 'Pendiente';
 
-    // Combine date and time into a single datetime value
+    //combinar fecha y hora en un solo datetime
     $datetime = $fecha . ' ' . $hora . ':00';
 
-    // Calculate fechaFin by adding the selected duration to the start time
+    //calcular fechaFin sumando la duración seleccionada al tiempo de inicio
     $startDateTime = new DateTime($datetime);
     $startDateTime->modify("+$duracion hours");
     $fechaFin = $startDateTime->format('Y-m-d H:i:s');
     
-   // Validate that the hour is within the allowed range
+   //validar que la hora esté dentro del rango permitido
   $hora_inicio = new DateTime($hora . ':00'); // Hora de inicio seleccionada
   if ($hora_inicio->format('H') < 10 || $hora_inicio->format('H') >= 18) {
       showSweetAlert('error', 'Horario no válido', 'La hora de inicio debe ser entre las 10:00 AM y las 5:00 PM.', null);
       exit;
   }
 
-  // Validate the end time
+  //validar la hora de fin
   if ($startDateTime->format('H:i') > "18:00") {
       showSweetAlert('error', 'Horario no válido', 'El fin del tratamiento no debe exceder las 6:00 PM.', null);
       exit;
   }
 
   
-    // Check for overlapping appointments
+    //revisar citas sobrepuestas
     // La fórmula correcta para un traslape estricto es:
     // (CitaExistente.fecha < NuevaCita.fechaFin) AND (CitaExistente.fechaFin > NuevaCita.datetime)
     $query = "SELECT * FROM Citas WHERE 
               (fecha < ? AND fechaFin > ?) AND estado != 'Cancelada'";
     $stmt = $con->prepare($query);
     
-    // Parámetros: [ NuevaCita.fechaFin, NuevaCita.datetime ]
-    $stmt->bind_param("ss", $fechaFin, $datetime); // El orden es el mismo, pero el operador SQL es clave
+    //parámetros: [ NuevaCita.fechaFin, NuevaCita.datetime ]
+    $stmt->bind_param("ss", $fechaFin, $datetime); //el orden es el mismo, pero el operador SQL es clave
     
     $stmt->execute();
     $result = $stmt->get_result();
@@ -154,7 +154,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
     if ($result->num_rows > 0) {
         showSweetAlert('warning', 'Horario ocupado', 'Ya existe una cita en ese horario. Por favor, elija otro.', null);
     } else {
-        // Insert the new appointment into the Citas table
+        //insertar la nueva cita en la tabla Citas
         $query = "INSERT INTO Citas (fecha, fechaFin, IDpaciente, IDtratamiento, estado) VALUES (?, ?, ?, ?, ?)";
         $stmt = $con->prepare($query);
         $stmt->bind_param("sssis", $datetime, $fechaFin, $paciente_id, $IDtratamiento, $estado);
@@ -184,25 +184,25 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
 </head>
 
 <body>
-  <div class="sidebar">
-    <form action="" method="GET" class="search-container">
-      <i class="fas fa-search search-icon"></i>
-      <input type="search" name="search" class="search-input" 
+  <div class="barra-lateral">
+    <form action="" method="GET" class="contenedor-busqueda">
+      <i class="fas fa-search icono-busqueda"></i>
+      <input type="search" name="search" class="entrada-busqueda" 
              placeholder="Buscar paciente..." value="<?= htmlspecialchars($_GET['search'] ?? '') ?>">
     </form>
 
-    <h2 class="sidebar-title"><i class="fas fa-users"></i> Pacientes</h2>
-    <ul class="patient-list">
+    <h2 class="titulo-barra-lateral"><i class="fas fa-users"></i> Pacientes</h2>
+    <ul class="lista-pacientes">
       <?php if (!empty($pacientes)): ?>
         <?php foreach ($pacientes as $paciente): ?>
-          <li class="patient-item <?= (isset($_GET['paciente_id']) && $_GET['paciente_id'] == $paciente['IDpaciente']) ? 'active' : '' ?>"
+          <li class="elemento-paciente <?= (isset($_GET['paciente_id']) && $_GET['paciente_id'] == $paciente['IDpaciente']) ? 'active' : '' ?>"
               onclick="window.location.href='?search=<?= urlencode($_GET['search'] ?? '') ?>&paciente_id=<?= $paciente['IDpaciente'] ?>'">
-            <div class="patient-name"><?= htmlspecialchars($paciente['nombre']) ?></div>
-            <div class="patient-age"><?= htmlspecialchars($paciente['edad']) ?> años</div>
+            <div class="nombre-paciente"><?= htmlspecialchars($paciente['nombre']) ?></div>
+            <div class="edad-paciente"><?= htmlspecialchars($paciente['edad']) ?> años</div>
           </li>
         <?php endforeach; ?>
       <?php else: ?>
-        <div class="empty-state">
+        <div class="estado-vacio">
           <i class="fas fa-search"></i>
           <p>Ingrese un término de búsqueda</p>
         </div>
@@ -210,22 +210,22 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
     </ul>
   </div>
 
-  <div class="main-content">
+  <div class="contenido-principal">
     <?php if (isset($paciente_actual)): ?>
       <div class="tarjeta-paciente">
-        <h2 class="card-title"><i class="fas fa-user-injured"></i> Información del Paciente</h2>
+        <h2 class="titulo-tarjeta"><i class="fas fa-user-injured"></i> Información del Paciente</h2>
         
         <?php if (!empty($success_message)): ?>
-          <div class="alert alert-success">
+          <div class="alerta alerta-exito">
             <i class="fas fa-check-circle"></i> <?= htmlspecialchars($success_message) ?>
           </div>
         <?php elseif (!empty($error_message)): ?>
-          <div class="alert alert-danger">
+          <div class="alerta alerta-peligro">
             <i class="fas fa-exclamation-circle"></i> <?= htmlspecialchars($error_message) ?>
           </div>
         <?php endif; ?>
 
-        <div class="form-grid">
+        <div class="grid-formulario">
           <div class="grupo-formulario">
             <label for="nombre">Nombre</label>
             <input type="text" id="nombre" name="nombre" readonly
@@ -252,19 +252,19 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
           ?></textarea>
         </div>
 
-        <h3 class="section-title"><i class="fas fa-calendar-check"></i> Citas Agendadas</h3>
-        <ul class="appointments-list">
+        <h3 class="titulo-seccion"><i class="fas fa-calendar-check"></i> Citas Agendadas</h3>
+        <ul class="lista-citas">
           <?php if (!empty($citas)): ?>
             <?php foreach ($citas as $cita): 
-              // Determinar clase CSS según el estado
+              //determinar clase CSS según el estado
               $clase_estado = 'appointment-' . strtolower($cita['estado']);
               $clase_status = 'status-' . strtolower($cita['estado']);
               
-              // Formatear fecha y hora
+              //formatear fecha y hora
               $fecha_obj = new DateTime($cita['fecha']);
               $fecha_formateada = $fecha_obj->format('d/m/Y H:i');
             ?>
-              <li class="appointment-item <?= $clase_estado ?>">
+              <li class="elemento-cita <?= $clase_estado ?>">
                 <span class="appointment-status <?= $clase_status ?>">
                   <?php 
                     $icono = (strtolower($cita['estado']) == 'pendiente') ? 'fa-clock' : 
@@ -273,41 +273,41 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
                   <i class="fas <?= $icono ?>"></i> <?= htmlspecialchars($cita['estado']) ?>
                 </span>
                 
-                <div class="appointment-field">Fecha y Hora</div>
-                <div class="appointment-value"><?= htmlspecialchars($fecha_formateada) ?></div>
+                <div class="campo-cita">Fecha y Hora</div>
+                <div class="valor-cita"><?= htmlspecialchars($fecha_formateada) ?></div>
                 
-                <div class="appointment-field">Tratamiento</div>
-                <div class="appointment-value"><?= htmlspecialchars($cita['tratamiento']) ?></div>
+                <div class="campo-cita">Tratamiento</div>
+                <div class="valor-cita"><?= htmlspecialchars($cita['tratamiento']) ?></div>
                 
-                <div class="appointment-field">Duración</div>
-                <div class="appointment-value"><?= htmlspecialchars($cita['duracion_real']) ?> hora<?= $cita['duracion_real'] > 1 ? 's' : '' ?></div>
+                <div class="campo-cita">Duración</div>
+                <div class="valor-cita"><?= htmlspecialchars($cita['duracion_real']) ?> hora<?= $cita['duracion_real'] > 1 ? 's' : '' ?></div>
                 
-                <div class="appointment-actions">
-                  <a href="editarCita_Personal.php?id=<?= $cita['IDcita'] ?>" class="edit-link">
+                <div class="acciones-cita">
+                  <a href="editarCita_Personal.php?id=<?= $cita['IDcita'] ?>" class="enlace-editar">
                     <i class="fas fa-edit"></i> Editar Cita
                   </a>
                 </div>
               </li>
             <?php endforeach; ?>
           <?php else: ?>
-            <div class="empty-state">
+            <div class="estado-vacio">
               <i class="far fa-calendar-times"></i>
               <p>No hay citas agendadas</p>
             </div>
           <?php endif; ?>
         </ul>
 
-        <!-- Formulario de Nueva Cita -->
-        <h3 class="section-title"><i class="fas fa-plus-circle"></i> Nueva Cita</h3>
-        <form method="POST" id="citaForm" class="appointment-form">
+        <!--formulario de Nueva Cita -->
+        <h3 class="titulo-seccion"><i class="fas fa-plus-circle"></i> Nueva Cita</h3>
+        <form method="POST" id="citaForm" class="formulario-cita">
           <input type="hidden" name="paciente_id" value="<?= $paciente_actual['IDpaciente'] ?>">
           
-          <div class="form-grid">
-            <div class="form-group">
+          <div class="grid-formulario">
+            <div class="grupo-formulario">
               <label for="fecha"><i class="far fa-calendar-alt"></i> Fecha*</label>
               <input type="date" id="fecha" name="fecha" required>
             </div>
-            <div class="form-group">
+            <div class="grupo-formulario">
               <label for="hora"><i class="far fa-clock"></i> Hora*</label>
               <select id="hora" name="hora" required>
                 <option value="">Seleccione una hora</option>
@@ -320,7 +320,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
             </div>
           </div>
          
-          <div class="form-group">
+          <div class="grupo-formulario">
             <label for="IDtratamiento"><i class="fas fa-pills"></i> Tratamiento*</label>
             <select id="IDtratamiento" name="IDtratamiento" required>
                 <option value="">Seleccione un tratamiento</option>
@@ -336,19 +336,19 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
             </select>
           </div>
 
-          <div class="form-grid">
-            <div class="form-group">
+          <div class="grid-formulario">
+            <div class="grupo-formulario">
               <label><i class="fas fa-hourglass-half"></i> Duración</label>
               <div class="duration-display" id="duracion-display">Seleccione un tratamiento</div>
               <input type="hidden" id="duracion" name="duracion">
             </div>
-            <div class="form-group">
+            <div class="grupo-formulario">
               <label for="horaFin"><i class="fas fa-stopwatch"></i> Hora de Fin</label>
               <input type="text" id="horaFin" name="horaFin" readonly>
             </div>
           </div>
 
-          <div class="form-actions">
+          <div class="acciones-formulario">
             <button type="submit" name="agendar_cita" class="boton boton-primario">
               <i class="fas fa-calendar-plus"></i> Agendar Cita
             </button>
@@ -357,7 +357,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['agendar_cita'])) {
       </div>
     <?php else: ?>
       <div class="tarjeta-paciente">
-        <div class="empty-state">
+        <div class="estado-vacio">
           <i class="fas fa-user-injured"></i>
           <h2>Seleccione un paciente</h2>
           <p>Busque y seleccione un paciente de la lista para ver su información médica y citas.</p>

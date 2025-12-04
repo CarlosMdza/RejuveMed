@@ -3,7 +3,7 @@ session_start();
 
 include("../connection.php");
 
-// Ensure the user is logged in
+//asegurar que el usuario inició sesión
 if (!isset($_SESSION['user_id']) || $_SESSION['user_type'] !== 'Personal') {
     die("Acceso denegado. Por favor, inicie sesión como personal.");
 }
@@ -39,10 +39,10 @@ function showSweetAlert($icon, $title, $text, $redirect = null, $preserveFormDat
     echo ";});
     </script>";
     
-    return false; // Evita que se ejecute código adicional
+    return false; //evita que se ejecute código adicional
 }
 
-// Fetch available treatments with duration
+//obtener tratamientos disponibles con duración
 $query = "SELECT IDtratamiento, nombre, duracion FROM Tratamientos";
 $result = mysqli_query($con, $query);
 if (!$result) {
@@ -54,7 +54,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     $tratamientos_data[] = $row;
 }
 
-// Fetch patients for autocomplete
+//obtener pacientes para el autocomplete
 $pacientes_query = "SELECT IDpaciente, nombre FROM Pacientes";
 $pacientes_result = mysqli_query($con, $pacientes_query);
 if (!$pacientes_result) {
@@ -69,7 +69,7 @@ while ($row = mysqli_fetch_assoc($pacientes_result)) {
     ];
 }
 
-// Obtener horarios ocupados si se solicita via AJAX
+//obtener horarios ocupados si se solicita via AJAX
 if (isset($_GET['get_occupied_hours'])) {
     $fecha = $_GET['fecha'];
     $occupiedHours = [];
@@ -101,7 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     $IDtratamiento = $_POST['IDtratamiento'] ?? '';
     $IDpaciente = $_POST['IDpaciente'] ?? '';
     
-    // Guardar temporalmente los datos del formulario
+    //guardar temporalmente los datos del formulario
     echo "<script>
         localStorage.setItem('tempFecha', '" . addslashes($fecha) . "');
         localStorage.setItem('tempHora', '" . addslashes($hora) . "');
@@ -109,7 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     </script>";
 
     if (!empty($fecha) && !empty($hora) && !empty($IDtratamiento) && !empty($IDpaciente)) {
-        // Obtener la duración del tratamiento seleccionado
+        //obtener la duración del tratamiento seleccionado
         $query = "SELECT duracion FROM Tratamientos WHERE IDtratamiento = '$IDtratamiento'";
         $duracion_result = mysqli_query($con, $query);
         if (!$duracion_result || mysqli_num_rows($duracion_result) == 0) {
@@ -120,11 +120,11 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         $row = mysqli_fetch_assoc($duracion_result);
         $duracion = $row['duracion'];
 
-        // Combine date and time
+        //combinar fecha y hora
         $horaCompleta = $hora . ':00';
         $datetime = $fecha . ' ' . $horaCompleta;
         
-        // Validate time range
+        //validar rango de hora
         $horaMin = '10:00:00';
         $horaMax = '18:00:00';
         
@@ -135,11 +135,11 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         
         try {
             $now = new DateTime('now');
-            $now->setTime(0, 0, 0); // Considerar el día completo
+            $now->setTime(0, 0, 0); //considerar el día completo
             
             $datetimeLocal = new DateTime($datetime);
             
-            // Verificar anticipación mínima de 1 día completo
+            //verificar anticipación mínima de 1 día completo
             $diferencia = $now->diff($datetimeLocal);
             if ($diferencia->days < 1 || $datetimeLocal <= $now) {
                 $minAvailableDate = clone $now;
@@ -148,29 +148,29 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
                 exit;
             }
             
-            // Calcular fecha de fin
+            //calcular fecha de fin
             $datetimeFinLocal = clone $datetimeLocal;
             $datetimeFinLocal->modify("+$duracion hours");
             
-            // Validar que no pase de las 18:00 horas (permitir exactamente 18:00)
+            //validar que no pase de las 18:00 horas (permitir exactamente 18:00)
             $horaFin = $datetimeFinLocal->format('H:i:s');
             if ($horaFin > $horaMax) {
                 showSweetAlert('error', 'Error', 'El tratamiento no puede terminar después de las 18:00. Por favor, elija una hora más temprana o un tratamiento más corto.', null, true);
                 exit;
             }
             
-            // Validar citas después de 17:00 (incluyendo las 17:00 exactas)
+            //validar citas después de 17:00 (incluyendo las 17:00 exactas)
             $hora17 = new DateTime($fecha . ' 17:00:00');
             if ($datetimeLocal >= $hora17 && $duracion > 1) {
                 showSweetAlert('error', 'Error', 'Solo se permiten citas de 1 hora después de las 17:00.', null, true);
                 exit;
             }
             
-            // Formatear para consulta SQL
+            //formatear para consulta SQL
             $fechaBD = $datetimeLocal->format('Y-m-d H:i:s');
             $fechaFinBD = $datetimeFinLocal->format('Y-m-d H:i:s');
 
-            // Check for overlapping appointments
+            //revisdar por citas sobrepuestas
             $query = "SELECT * FROM Citas WHERE 
                 (fecha < '$fechaFinBD' AND fechaFin > '$fechaBD') AND estado != 'Cancelada'";
             $result = mysqli_query($con, $query);
@@ -183,13 +183,13 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             if (mysqli_num_rows($result) > 0) {
                 showSweetAlert('warning', 'Horario ocupado', 'Ya existe una cita en ese horario. Por favor, elija otro.', null, true);
             } else {
-                // Insert appointment
+                //inserción de cita en la tabla
                 $query = "INSERT INTO Citas (IDpaciente, IDtratamiento, fecha, fechaFin) 
                           VALUES ('$IDpaciente', '$IDtratamiento', '$fechaBD', '$fechaFinBD')";
                 $result = mysqli_query($con, $query);
 
                 if ($result) {
-                    // Limpiar datos temporales
+                    //limpiar datos temporales
                     echo "<script>
                         localStorage.removeItem('tempFecha');
                         localStorage.removeItem('tempHora');
@@ -222,25 +222,25 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     
 </head>
-<body class="theme-personal">
-    <div class="appointment-container">
-        <div class="appointment-header">
+<body class="tema-personal">
+    <div class="contenedor-cita">
+        <div class="encabezado-cita">
             <h2><i class="fas fa-calendar-plus"></i> Agendar Nueva Cita</h2>
         </div>
         
-        <form method="POST" class="appointment-form" onsubmit="return validateForm()">
+        <form method="POST" class="formulario-cita" onsubmit="return validateForm()">
             <div class="grupo-formulario">
                 <label for="paciente"><i class="fas fa-user"></i> Paciente*</label>
                 <input type="text" id="paciente" name="paciente" placeholder="Buscar paciente..." autocomplete="off">
                 <input type="hidden" id="IDpaciente" name="IDpaciente">
             </div>
             
-            <div class="form-row">
+            <div class="fila-formulario">
                 <div class="grupo-formulario">
                     <label for="fecha"><i class="far fa-calendar-alt"></i> Fecha*</label>
                     <input type="date" id="fecha" name="fecha" required min="<?php 
                         $minDate = new DateTime('now');
-                        $minDate->modify('+1 day'); // +1 día completo
+                        $minDate->modify('+1 day'); //+1 día completo
                         echo $minDate->format('Y-m-d'); 
                     ?>">
                 </div>
@@ -250,7 +250,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
                     <select id="hora" name="hora" required>
                         <option value="">Seleccione una hora</option>
                         <?php 
-                        // Generar opciones de hora de 10:00 a 17:00 (última hora disponible para tratamientos de 1 hora)
+                        //generar opciones de hora de 10:00 a 17:00 (última hora disponible para tratamientos de 1 hora)
                         for ($h = 10; $h <= 17; $h++) {
                             echo "<option value='".str_pad($h, 2, '0', STR_PAD_LEFT).":00'>".str_pad($h, 2, '0', STR_PAD_LEFT).":00</option>";
                         }
@@ -259,7 +259,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
                 </div>
             </div>
             
-            <div class="form-group">
+            <div class="grupo-formulario">
                 <label for="IDtratamiento"><i class="fas fa-pills"></i> Tratamiento*</label>
                 <select id="IDtratamiento" name="IDtratamiento" required onchange="updateDuration()">
                     <option value="">Seleccione un tratamiento</option>
@@ -273,8 +273,8 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
                 </select>
             </div>
             
-            <div class="form-row">
-                <div class="form-group">
+            <div class="fila-formulario">
+                <div class="grupo-formulario">
                     <label><i class="fas fa-hourglass-half"></i> Duración</label>
                     <div class="duration-display" id="duracion-display">Seleccione un tratamiento</div>
                     <input type="hidden" id="duracion" name="duracion">
@@ -286,7 +286,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
                 </div>
             </div>
             
-            <div class="button-group">
+            <div class="grupo-botones">
                 <a href="CtalogoRecepcionista.php" class="boton boton-secundario">
                     <i class="fas fa-arrow-left"></i> Regresar
                 </a>

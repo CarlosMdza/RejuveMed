@@ -3,15 +3,15 @@
 
     include("connection.php");
 
-    // Ensure the user is logged in
+    //validar que el usuario inició sesión
     if (!isset($_SESSION['user_id']) || !isset($_SESSION['user_type'])) {
         die("Acceso denegado. Por favor, inicie sesión.");
     }
 
-    $user_id = $_SESSION['user_id']; // Get the current user's ID
-    $user_type = $_SESSION['user_type']; // Get the current user's type
+    $user_id = $_SESSION['user_id']; //obtener id del usuario actual
+    $user_type = $_SESSION['user_type']; //obtener tipo de usuario actual
 
-    // Fetch the user's data based on their type
+    //obtener los datos del usuario según su tipo
     if ($user_type === 'Paciente') {
         $query = "SELECT * FROM Pacientes WHERE IDpaciente = '$user_id' LIMIT 1";
     } elseif ($user_type === 'Personal') {
@@ -33,18 +33,18 @@
         $new_telefono = $_POST['telefono'];
         $new_detalles = $_POST['detalles'];
 
-        // Validate inputs
+        //validar entradas
         if (empty($new_password) || empty($new_telefono)) {
             echo "<script>alert('Todos los campos son obligatorios.');</script>";
         } else {
-            // Determine the table to update based on user type
+            //determinar la tabla a actualizar dependiendo el tipo de usuario
             if ($user_type === 'Paciente') {
                 $query_update = "UPDATE Pacientes SET password = ?, telefono = ?, detalles = ? WHERE IDpaciente = ?";
             } elseif ($user_type === 'Personal') {
                 $query_update = "UPDATE Personal SET password = ?, telefono = ?, detalles = ? WHERE IDpersonal = ?";
             }
 
-            // Execute the update query
+            //ejecutar el query de actualización
             $stmt = $con->prepare($query_update);
             $stmt->bind_param("sssi", $new_password, $new_telefono, $new_detalles, $user_id);
 

@@ -27,8 +27,8 @@
 <body>
 
 <div class="contenedor-encabezado">
-        <div class="container">
-            <h1 class="text-center mb-0"><i class="fa-solid fa-user"></i>Pacientes</h1>
+        <div class="contenedor">
+            <h1 class="centrar-texto mb-0"><i class="fa-solid fa-user"></i>Pacientes</h1>
             <button class="boton-perfil" onclick="window.location.href='../verPerfil.php'">
                 <i class="fas fa-user-circle"></i> Mi Perfil
             </button>
@@ -41,15 +41,15 @@
         </button>
     </div>
 
-    <div class="container">
-        <div class="card">
-            <div class="card-header">
+    <div class="contenedor">
+        <div class="tarjeta">
+            <div class="tarjeta-encabezado">
                 <h2 class="h6 mb-0">Pacientes registrados</h2>
             </div>
 
             <div class="card-body p-0">
                 <div class="table-responsive">
-                    <table class="table table-hover mb-0">
+                    <table class="tabla table-hover mb-0">
                         <thead>
                             <tr>
                                 <th>ID del paciente</th>
@@ -77,7 +77,7 @@
         </div>
     </div>
     
-    <button class="back-button" onclick="window.location.href='CtalogoRecepcionista.php'">
+    <button class="boton-regresar" onclick="window.location.href='CtalogoRecepcionista.php'">
         <i class="fas fa-arrow-left"></i> Regresar
     </button>
     

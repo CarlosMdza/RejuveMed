@@ -1,6 +1,4 @@
-/* ---------------------------------
-   LOGIN ANIMADO (signup + login)
-----------------------------------*/
+/*LOGIN ANIMADO (signup + login)*/
 
 body {
     background: linear-gradient(to bottom right, #b4b4b4,#5a5a63,#34343b,#181824);
@@ -16,7 +14,7 @@ body {
 }
 
 /* Títulos */
-.sign, label {
+.registro, label {
     font-size: 2.5em;
     font-weight: bold;
     display: flex;

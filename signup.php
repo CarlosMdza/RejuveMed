@@ -6,7 +6,7 @@ session_start();
 
     if($_SERVER['REQUEST_METHOD'] == "POST")
     {
-        //something was posted
+        //se hizo post
         $username = $_POST['username'];
         $password = $_POST['password'];
         $edad = $_POST['edad'];
@@ -15,7 +15,7 @@ session_start();
         if(!empty($username) && !empty($password) && !empty($edad) && !empty($telefono) && is_numeric($edad) 
         && is_numeric($telefono) && $edad > 0 && $telefono > 0 && !is_numeric($username)) 
         {
-            //save to database
+            //guardar en la base de datos
             $query = "insert into Pacientes (nombre, password, edad, telefono) values ('$username', '$password', $edad, '$telefono')";
 
             mysqli_query($con, $query);
@@ -45,7 +45,7 @@ session_start();
 
 <div class="signup">
     <form method="post">
-        <label class="sign" aria-hidden="true">Registro</label>
+        <label class="registro" aria-hidden="true">Registro</label>
         
         <input type="text" name="username" placeholder="Nombre completo" required>
         <input type="text" name="edad" placeholder="Edad" required>

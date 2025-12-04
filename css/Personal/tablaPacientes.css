@@ -73,7 +73,7 @@
             transform: translateY(-2px);
         }
 
-        .card {
+        .tarjeta {
             border: none;
             border-radius: 8px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.05);
@@ -81,48 +81,48 @@
             max-width: 95%;
         }
 
-        .card-header {
+        .tarjeta-encabezado {
             background-color: var(--color-primario);
             color: white;
             padding: 12px 15px;
             border-bottom: none;
         }
 
-        .card-header h2 {
+        .tarjeta-encabezado h2 {
             font-size: 1.1rem;
             margin: 0;
             text-align: center;
             color:rgb(255, 255, 255);
         }
 
-        .table {
+        .tabla {
             font-size: 0.9rem;
             margin-bottom: 0;
         }
 
-        .table thead {
+        .tabla thead {
             background-color: var(--color-primario);
             color: white;
         }
 
-        .table th {
+        .tabla th {
             padding: 8px 6px;
             font-weight: 500;
             font-size: 0.85rem;
             text-align: center;
         }
 
-        .table td {
+        .tabla td {
             padding: 8px 6px;
             vertical-align: middle;
             text-align: center;
         }
 
-        .table tr:nth-child(even) {
+        .tabla tr:nth-child(even) {
             background-color: rgba(0,0,0,0.02);
         }
 
-        .table tr:hover {
+        .tabla tr:hover {
             background-color: rgba(26, 55, 181, 0.03);
         }
 
@@ -203,7 +203,7 @@
         }
 
         @media (max-width: 576px) {
-            .card {
+            .tarjeta {
                 max-width: 100%;
                 border-radius: 0;
             }

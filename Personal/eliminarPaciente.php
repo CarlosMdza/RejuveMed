@@ -3,11 +3,11 @@
 
     include("../connection.php");
 
-    // Check if the ID is provided in the URL
+    //verificar si la id está en la url
     if (isset($_GET['id']) && is_numeric($_GET['id'])) {
         $id = $_GET['id'];
 
-        // Delete the patient record from the database
+        //eliminar el registro del paciente de la base de datos
         $query = "DELETE FROM Pacientes WHERE IDpaciente = $id";
         $result = mysqli_query($con, $query);
 
@@ -17,7 +17,7 @@
             echo "Error al eliminar el paciente.";
         }
 
-        // Redirect back to the table of patients
+        //redireccionar de vuelta a la tabla de pacientes
         header("Location: tablaPacientes.php");
         die;
     } else {

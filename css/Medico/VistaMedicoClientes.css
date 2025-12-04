@@ -95,7 +95,7 @@
       height: 1.2em;
     }
 
-    .search-btn:after {
+    .boton-busqueda:after {
       background: #f1f1f1;
       border-radius: 0 0.25em 0.25em 0;
       top: 51%;
@@ -113,7 +113,7 @@
       height: 1px;
     }
 
-    /* Active state */
+    /*estado activo*/
     .barra-busqueda input:focus+.boton-busqueda,
     .barra-busqueda input:valid+.boton-busqueda {
       background: #2762f3;
@@ -181,7 +181,7 @@
       color: white;
     }
 
-    /* Contenido principal (formulario y detalles) */
+    /*Contenido principal (formulario y detalles) */
     .contenido-principal {
       flex: 1;
       padding: 1rem;

@@ -74,7 +74,7 @@
             height: calc(100vh - 200px);
         }
 
-        /* FullCalendar Custom Styles */
+        /* FullCalendar estilos */
         .fc-toolbar-title {
             color: var(--color-primario);
             font-weight: 600;

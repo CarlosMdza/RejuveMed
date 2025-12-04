@@ -1,6 +1,4 @@
-/* ========================================================= */
-/* --- Archivo: citas_funcional.css (Estilos Únicos para Citas) --- */
-/* ========================================================= */
+/* Archivo: citas_funcional.css (Estilos Únicos para Citas) --- */
 
 :root {
 --primary-color: #1a37b5;
@@ -15,14 +13,14 @@
 --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* 🚫 ESTILOS DE OPCIONES DESHABILITADAS (Select/Option) */
+/* ESTILOS DE OPCIONES DESHABILITADAS (Select/Option) */
 option:disabled, option.disabled-option {
     color: #999 !important;
     background-color: #f5f5f5 !important;
     cursor: not-allowed;
 }
 
-/* ⏳ VISUALIZACIÓN DE DURACIÓN */
+/* VISUALIZACIÓN DE DURACIÓN */
 .mostrar-duracion {
     background-color: #f5f5f5;
     padding: 12px 15px;
@@ -31,7 +29,7 @@ option:disabled, option.disabled-option {
     font-size: 15px;
 }
 
-/* 🔍 AUTOCOMPLETADO (Generalmente jQuery UI) */
+/* AUTOCOMPLETADO (Generalmente jQuery UI) */
 .ui-autocomplete {
     max-height: 200px;
     overflow-y: auto;

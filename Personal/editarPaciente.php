@@ -3,11 +3,11 @@
 
     include("../connection.php");
 
-    // Check if the ID is provided in the URL
+    //revisar si el id está presente
     if (isset($_GET['id']) && is_numeric($_GET['id'])) {
         $id = $_GET['id'];
 
-        // Fetch the patient's current data
+        //obtener la información actual del paciente
         $query = "SELECT * FROM Pacientes WHERE IDpaciente = $id LIMIT 1";
         $result = mysqli_query($con, $query);
 
@@ -20,7 +20,7 @@
         die("ID de paciente no válido.");
     }
 
-    // Handle form submission to update the patient's data
+    //manejo de envío del formulario para actualizar los datos del paciente
     if ($_SERVER['REQUEST_METHOD'] == "POST") {
         $nombre = $_POST['nombre'];
         $edad = $_POST['edad'];
@@ -29,12 +29,12 @@
         $confirm_password = $_POST['confirm_password'];
 
         if (!empty($nombre) && is_numeric($edad) && is_numeric($telefono) && $edad > 0 && $telefono > 0) {
-            // Check if the password fields are filled and match
+            //verificar si los campos de contraseña están llenos y coinciden
             if (!empty($new_password) && $new_password === $confirm_password) {
-                // Update the patient's data including the password
+                //actualizar los datos del paciente incluyendo la contraseña
                 $query = "UPDATE Pacientes SET nombre = '$nombre', edad = $edad, telefono = '$telefono', password = '$new_password' WHERE IDpaciente = $id";
             } else if (empty($new_password)) {
-                // Update the patient's data without changing the password
+                //actualizar los datos del paciente sin cambiar la contraseña
                 $query = "UPDATE Pacientes SET nombre = '$nombre', edad = $edad, telefono = '$telefono' WHERE IDpaciente = $id";
             } else {
                 echo "Las contraseñas no coinciden.";
